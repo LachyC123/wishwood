@@ -8,3 +8,4 @@ date,decision_id,stage,decision,options,chosen,accepted_as_is,brief_link
 2026-12-05,D-006,2-core-loop,Sip refill on lair retry?,refill / no refill,no refill,yes,chat
 2026-12-05,D-007,2-core-loop,Incidental reveals? confirm no-refill vs reset-to-entry,block / allow; keep / reset,block all reveals; keep no refill,yes,chat
 2026-12-05,D-008,2-core-loop,GATE 2: core loop + keep way up? + autonomy,approve / redo; keep / cut,approved; keep way up; owner delegates all further decisions (autonomous mode),yes,tracker/briefs/D-008.md
+2026-12-05,D-009,5-tech,B1 default MAX_UPSCALE,0 (full upscale) / 1 (CSS pixelated),keep 0 for now; headless SwiftShader cost is not representative; re-measure on real devices + add auto-quality later,n/a (director),tests/out/report.json
