@@ -1,6 +1,6 @@
 # T20 v2 · Player design · "What You See Is Where You Stand"
 
-Designer · 2026-12-05 · Stage 4, fix loop 1 of 2 (`reviews/T21-player.md`). Stands alone as `bible/04-player.md`. **[P]** = proposal · **[A]** = arithmetic. Nothing measured.
+Designer · 2026-12-05 · Stage 4, fix loop 2 of 2 (`reviews/T21-player.md`, `reviews/T24-player-v2.md`). Stands alone as `bible/04-player.md`. **[P]** = proposal · **[A]** = arithmetic. Nothing measured.
 Canon kept: 3.0 m/s, 65° vertical FOV, 36-min day, landscape phones, 6 buttons, Use always visible (D-010), gear-only power. D-012 accepted the dodge, recovery, ledge stop, auto-lock and no traversal tools.
 
 **Hook.** If the ground looks like ground you can walk it, and if a giant's blow looks too wide to dodge, it is.
@@ -40,18 +40,27 @@ Canon kept: 3.0 m/s, 65° vertical FOV, 36-min day, landscape phones, 6 buttons,
     **Guard break** (cost > stamina): stamina 0, 50% of the hit, 0.8 s stagger. Hit stun 0.3 s; a Maul heavy ignores it [P].
 12. **Flask** = 3 + tins (≤3) − crack (≤1), max 6. Hives give +1 sip up to capacity (canon).
 13. **Capacity arrives empty (CF-12):** slivers, tins and Elders add empty capacity that camp fills. Beads fill by normal stamina regen.
-14. **Crack mend** (replaces T15 r14):
-    - **W(x)** = shortest walk to daylight from x at 3.0 m/s with the shortcuts and ways up open *now* (Dijkstra on the baked room graphs; 0 outdoors).
+14. **Crack mend** (replaces T15 r14; CF-8 per D-014: **mend walk ≥ death depth**):
+    - **W(p)** = shortest walk to daylight from your position p at 3.0 m/s, over the rooms and links you have reached, with the shortcuts and ways up open *now*. It is Dijkstra on the baked room graph,
+      plus your in-room walk to the nearest doorway, and 0 outdoors.
     - At death, **W_d** = W(death spot) at that moment. A later death while cracked keeps the larger value.
-    - **Depth D** = min(W_d, W_deep), where W_deep is the largest current W of any room, reached or not. **Climb R** = max(5 min, D).
-    - **Climb clock C:** below the sky line, C resets to 0 in any room whose current W ≥ D, and otherwise adds moving time (metres ÷ 3.0 m/s). Standing adds nothing.
-    - **Mend** on stepping into daylight alive with C ≥ R (judged then), after at least one reset this trip, or on a yield (canon).
-15. **Proof** (`scratchpad/t22/mend3.py`, run on the Critic's toy):
-    - *Case 1:* a later shortcut shortens the climb, not the requirement. W_d 17: push 2 + ladder 9 gives C = 11 < 17, so no mend.
-    - *Case 2:* D ≤ W_deep, so a qualifying room always exists. W_d 18 (or 45) with all shortcuts open: W_deep 16 → R 16, mendable.
-    - **Guarantee:** R = W_d whenever any room is that deep, and R is never below W(death spot) now. 915 exhaustive cases, 0 violations.
-    - *Residue:* the mend walk can overlap walking you'd do anyway (toy: dying takes 34 min one sip short; walking up takes 45 min full). That sip is death's price, and test 7 checks it.
-      Outdoor deaths need 5 min walked underground (intended).
+    - **Depth D** = min(W_d, W_deep), where W_deep is the largest current W of any room you have reached in the interior where you died. **Climb R** = D.
+      A mend also needs ≥5 min of moving time below the sky line this trip.
+    - **Climb clock C:** below the sky line, C is 0 wherever W(p) ≥ D. From the moment you leave such a spot, it adds moving time (metres ÷ 3.0 m/s) up to the portal. Standing adds nothing.
+      C, the 5-min count and the trip's "reached depth" flag all reset at daylight.
+    - **Mend** when you step into daylight alive having stood at a spot with W(p) ≥ D this trip, with C ≥ R and ≥5 min moving, or on a yield (canon).
+    - **Sealing:** once all three hold, the cracked pip shows a faint glow along the crack, and stepping into daylight mends it. Going back to depth ≥ D restarts the climb, and the glow fades.
+      Sealing uses only your own movement and rooms you have reached, so it reveals nothing about the world.
+    - **Cheapest legitimate mend:** go back to any reached spot at least D deep and walk out. If a new shortcut makes the way out shorter than D, make up the rest by walking anywhere below the sky line.
+      Circling in a safe room counts: it is moving time below the sky line, which D-014 accepts.
+15. **Proof by running the clock** (`scratchpad/t25/mend4.py`, a search over walks on the Critic's spine toy with the way-up variant, circling allowed). Its printed results:
+    - **1,220 cases, unmendable: 0, mendable only with circling: 0.**
+    - *Outdoor death:* D = R = 0; the cheapest mend is 5 min underground.
+    - *Lair death with the way up open:* W_d = 2, so D = R = 2; the cheapest mend is 5 min (down 2, 1 min moving in the fight, up 2).
+    - *Case 1:* W_d = 17. Opening shortcut 36 makes every reached room ≤14 min from daylight, so D = R = 14, and the 11-min climb (push 2 + ladder 9) does not mend.
+      The cheapest mend trip is 17 + 2 + 9 + 3 min of circling = 31 min, against a 45-min walk-up.
+    - *Case 2:* W_d = 18. With all shortcuts open, D = R = 16 (the deepest reached room).
+    - **By construction** R = min(W_d, W_deep), so it is never below W(death spot) now. The residue is that death can save up to min(W_d, push + exit) minutes, priced at one sip. Test 7 checks that price.
 
 ## 3 · Exactly one answer (CF-10, CF-23 player side)
 16. **Constants:** walk 3.0 m/s · commit 0.3 s [P] · dodge 2.5 m / 0.4 s, i-frames 0.3 s · **recovery 0.3 s blocks only a re-dodge** (cycle 0.7 s), so the Sickles' free strike stands.
@@ -88,7 +97,7 @@ Damage and cycle are canon; old ×1.5. Reach = your centre to the nearest hurtbo
 ## 5 · Lock, camera, touch (CF-4)
 23. **The seen test** is shared by Use and the lock: the thing is on screen, at least 3 of 5 eye rays to it are unoccluded, and at those points rendered light (scene, Lantern or own glow) is ≥0.25 with fog ≤0.5 [P].
     **Lock:** the awake hostile nearest centre, within 15 m and ±30°, that passes the seen test. Ticks and camera pull act only while it passes. The lock drops after 0.5 s of failing, beyond 15 m, or after 1 s at more than 45° off centre.
-    **Nothing unseen reaches the camera or HUD** (OD19).
+    **Nothing unseen reaches the camera or HUD** (OD19). Lairs must light giants to ≥0.25, or give them a glow (Stage 5).
 24. **Yaw.** On touch, while you guard, strike or dodge, the camera holds the target within ±10° (≤360°/s). Otherwise drag is yours; an optional assist pulls at 90°/s 0.5 s after a drag [P].
     Desktop: the mouse owns yaw. Pitch is held at 0° within 6 m (canon).
 25. **Touch timing.** Dodge, Guard and Use fire on touch-down. **Strike fires on release** (canon, engine): a release before 0.4 s gives a strike, at 0.4 s or later a heavy. This adds the tap's length (~0.1 s, UNVERIFIED) to strike latency.
@@ -103,7 +112,7 @@ Damage and cycle are canon; old ×1.5. Reach = your centre to the nearest hurtbo
 All HUD art is in the 480-px render, top-left, at least 24 dp inside the safe area:
 - **Health:** 1 render px per hp, 4 px tall, from 100 to 250 px (52% of the width) [A]. New capacity shows as empty until camp.
 - **Stamina:** 1 px per point, 3 px tall.
-- **Flask:** one 5×7 pip per slot (full, empty or cracked).
+- **Flask:** one 5×7 pip per slot: full, empty, cracked or sealing (r14).
 - **Centre dot:** 1 px.
 - **Lock:** two 3-px ticks, only while the target is seen.
 - **Hit:** a 0.3 s red edge flash on the hit side; below 25% health, desaturation and a heartbeat.
@@ -136,13 +145,24 @@ By day, sentries hold posts and honour guards stand by their giant (54/31/15 [A]
 4. **Controller:** steps of 0.49 / 0.51 m climb / block. Edges of 2.9 / 3.1 / 5 m at walk and dodge speed (30 fps) drop / stop / stop, and a 20 m slope at 41° stops you at its top.
    Water of 0.89 / 0.91 m enters / blocks. Speed 3.0 ± 0.05 m/s on 0/20/40°. Dodge 2.50 ± 0.05 m with 0.30 s i-frames; a re-dodge is refused before 0.7 s, a strike allowed at 0.45 s.
 5. **Capacity:** sliver 60/100 → 60/102; tin 1/3 → 1/4; Elder max +50; camp fills all. Fails if a current value rises before camp.
-6. **Mend** (graybox, 4 shortcuts). (a) Idle 30 min in the doorway: still cracked. (b) Open a *new* shortcut after the deep stand and climb with C < R: cracked (case 1). (c) Pad to C ≥ R: mended.
-   (d) W_d above the final W_deep, all shortcuts open: mendable (case 2). (e) Exhaustive Dijkstra: no R < W(death spot now), no R < W_d while W_deep ≥ W_d, and no case without a qualifying room.
-7. **Walk-up vs deliberate death** (T15 test 6). 30 volunteers in a Deep Box (W = 9 min), arriving with 0 sips and 40% health, an unexplored door ahead.
-   *Deliberate* = says yes afterwards to "Did you let yourself die to get back faster?"; telemetry is only a cross-check. **Pass:** ≥8/30 walk up and ≤5/30 deliberate.
-   *Error rates [A]:* joint false-fail 8.2% (true 45% walk-up / 10% deliberate); false-pass 6.7% (15% walk-up) and 7.7% (30% deliberate). At canon's 30% floor it passes 68%, accepted as a boundary case.
+6. **Mend** (graybox, 4 shortcuts, way up).
+   - (a) Idle 30 min in the doorway: still cracked.
+   - (b) Open a *new* shortcut after the deep stand and climb out with C < R: still cracked (case 1).
+   - (c) Circle until C ≥ R: the pip shows sealing, and the crack mends at daylight.
+   - (d) W_d above the final W_deep, all shortcuts open: mendable (case 2).
+   - (e) **A clock simulation over walks** (as in `mend4.py`) for every death room × death state × later state: 0 unmendable cases.
+   - (f) An outdoor death mends after a 5-min underground walk, with no circling.
+   - (g) A lair death after the way up opens mends on a normal retry and climb out.
+7. **Walk-up vs deliberate death** (T15 test 6).
+   - *Setup:* 30 volunteers. Each first plays a tutorial run in which they die once, see the crack and mend it, so the later choice is informed.
+   - *Then:* a Deep Box at canon depth, W = 15 min. They arrive with 0 sips and 40% health. An unexplored door ahead leads in 2 min to a shortcut they can open, so pushing on exercises the clock.
+   - *Deliberate* = self-report yes ("Did you let yourself die to get back faster?") **or** a pre-registered log signature: a death at 0 sips with no Guard or Dodge input in its last 5 s.
+   - **Pass:** ≥7/30 walk up and ≤5/30 deliberate.
+   - *Error rates* (`t25/binom4.py`): a true 30% walk-up with 10% deliberate passes 78.8% (joint false-fail 21.2%).
+     False-pass is 61.6% at a true 25% walk-up, 14.6% at 15%, and 7.4% at 30% deliberate.
+     n = 30 can't tell 30% from 25%. It does reject a collapse in walk-ups and a deliberate-death habit.
 8. **Lock:** a target circling at 90°/s at 4 m stays within ±10° while you guard. Neither a hostile 5 m behind a wall nor an unlit, non-glowing one 10 m away gets ticks or moves the camera in any frame.
-9. **Weapons:** Pike at 1.4 / 1.6 / 3.4 / 3.6 m: 0 / hit / hit / 0. Reaches within ±0.05 m, hit frames within ±1 frame. In a scripted 0.8 s opening the hit counts are 2/2/1/1/2.
+9. **Weapons:** Pike at 1.4 / 1.6 / 3.4 / 3.6 m: 0 / hit / hit / 0. Reaches within ±0.05 m, hit frames within ±1 frame. In a scripted 0.8 s opening the hit counts are 2/2/1/1/2. The Duel Box also logs the hurtbox distance when openings start (Pike claim, N-1).
 10. **Edges:** a touch 10 dp from the edge does nothing; `history.back()` opens the Pack; a Strike release at 0.39 s is a strike and at 0.41 s a heavy. The swipe check is manual.
 11. **HUD:** in 20 play states (no Pack), OCR of the separately rendered HUD layer finds only §6 elements and no digit. Buttons sit ≥24 dp inside the safe area with no overlap at 16:9, 19.5:9 and 2.56:1.
 
@@ -152,14 +172,22 @@ By day, sentries hold posts and honour guards stand by their giant (54/31/15 [A]
 **S-5/N-1** whole-tell bench in the lair, fixtures fixed, exhaustive table, lane edge 2.2 → 1.25 m · **S-6** Pike hit-frame drawback, hurtbox reach · **S-7** Eldertread diameter, Saltback roll (§8) · **S-8** OD16 (r6) ·
 **S-9** test 7 at n = 30, HUD-layer OCR · **N-2/3/5/6/7** outdoor mend, `pointerlockerror`, no Lantern row, assist setting, edge fixtures · **N-9** trimmed.
 
+## Changes in loop 2
+- **M-1R** r14: R = D, plus ≥5 min of moving time below the sky line. W_deep is limited to reached rooms in the interior where you died. W is measured at your position, and the clock runs until the portal (N-3). C resets at daylight (N-2). Tests 6(e) (clock simulation), 6(f) and 6(g). Proof in `t25/mend4.py`: 1,220 cases, 0 unmendable.
+- **S-1** Test 7 at W = 15, with a shortcut opened after the stand, informed testers, deliberate = self-report OR a log signature, and n = 30 with a ≥7 bar (error rates stated). CF-8 stated as D-014's "mend walk ≥ death depth".
+- **S-2** Sealing pip state; the cheapest mend is named; circling is accepted (D-014). W uses only reached rooms, so sealing reveals nothing.
+- **S-3** Evidence now cites only printed script output: v1/v2's "915, 0 violations" and "34 vs 45" are replaced by mend4.py's 1,220/0 and 31 vs 45.
+- **N-1** Pike hurtbox-distance logging (test 9). **N-4** Lairs must light giants (r23).
+
 ```
 HANDOFF
-task:     #22 Player design v2 (fix loop 1 of 2)
+task:     #25 Player design v3 (fix loop 2 of 2)
 from:     Designer  ->  to: Critic
 status:   ready-for-review
-files:    pitches/T20-player-v2.md
-summary:  M-1: mend needs a walked climb C ≥ max(5, min(W_d, W_deep)); a later shortcut can't shorten it, and the crack is always mendable (915 cases, 0 violations).
-          M-2: the lock uses Use's seen test. Plus: surface families with drop cast, an exhaustive kind table (lane edge 1.25 m), Strike on release, Pike drawback, test 7 at n = 30.
-evidence: reviews/T21-player.md; scratchpad/t22/{mend3,lane,binom2}.py. All numbers [P]/[A]. Browser behaviours UNVERIFIED.
-open:     none for the owner. Director: route §8 to the world loop.
+files:    pitches/T20-player-v2.md (edited in place)
+summary:  M-1R: the Critic's r14 edit applied (R = D + ≥5 min moving below; W_deep = reached rooms in the death interior); W at your position, clock runs to the portal, resets at daylight.
+          A clock simulation over walks gives 1,220 cases, 0 unmendable, 0 needing circling; outdoor and lair deaths mend in 5 min. Sealing pip; circling accepted (D-014).
+          Test 7: W = 15, mid-trip shortcut, informed testers, self-report OR log signature; ≥7/30 passes a true 30% at 78.8%, false-pass 61.6% at 25%.
+evidence: reviews/T24-player-v2.md; /tmp/claude-0/s/785060226499/scratchpad/t25/mend4.py, binom4.py (numbers quoted exactly as printed). All [P]/[A]; nothing measured.
+open:     none for the owner. Director: n = 30 can't tell a 30% from a 25% walk-up rate; accept that, or recruit more volunteers (no spending).
 ```
