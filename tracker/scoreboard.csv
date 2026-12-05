@@ -6,3 +6,8 @@ date,agent,task,event,points,note
 2026-12-05,critic,#4,flaw: B scope M understated,2,confirmed by Director
 2026-12-05,critic,#4,flaw: B shippable-at-any-region-count contradicts NN4,2,confirmed by Director
 2026-12-05,designer,#5,pitch B chosen by owner,3,premise "Past the Last Hill"
+2026-12-05,critic,#6,flaw: A premise echoes an existing game's guardian/caretaker setup,2,confirmed by Director
+2026-12-05,critic,#6,flaw: A fever/monsters radiate from lair (OD9/NN4),2,confirmed by Director
+2026-12-05,critic,#6,flaw: A ignores phones (OD10),2,confirmed by Director
+2026-12-05,critic,#6,flaw: B scope S understated again,2,confirmed by Director
+2026-12-05,critic,#6,flaw: B ignores phones (OD10),2,confirmed by Director
