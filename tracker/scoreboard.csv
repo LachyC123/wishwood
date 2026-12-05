@@ -30,3 +30,5 @@ date,agent,task,event,points,note
 2026-12-05,critic,#21,flaw: crack mend timing lets a later shortcut mend below W_d (M-1 player),2,confirmed by Director
 2026-12-05,critic,#21,flaw: auto-lock without sight/light test reveals hidden rooms (M-2 player),2,confirmed by Director
 2026-12-05,critic,#24,flaw: mend clock leaves outdoor-death cracks unmendable (M-1R player v2),2,confirmed by Director
+2026-12-05,critic,#26,flaw: second death while cracked shrinks the mend (M-1 final),2,confirmed by Director
+2026-12-05,designer,#20,player design adopted at Gate 4 (director),3,T20-v2

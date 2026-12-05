@@ -90,7 +90,8 @@ finding them and the weapons and items you uncover along the way.
     to keep going until the game is done (see CLAUDE.md, AUTONOMOUS MODE).
 
 ## Status
-- Stage: **3 · World design** (in progress) + **5 · Tech spike** (in parallel)
+- Stage: **3 · World design** (fix loop) + **5 · Art & tech** (next)
+- Gate 4: **passed** (bible/04-player.md, D-015, Director)
 - Gate 2: **passed** (bible/02-core-loop.md)
 - Gate 1: **passed** (bible/01-pillars.md)
 - Gate 0: **passed**
