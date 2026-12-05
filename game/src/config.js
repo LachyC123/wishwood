@@ -30,8 +30,9 @@ export const CONFIG = {
   FOG_FAR: 380,               // [P] a little inside the loaded radius so chunk edges never show
 
   // --- Day / night ---
-  DAY_LENGTH_S: 480,          // [P] one full day/night cycle in seconds
-  START_TIME_OF_DAY: 0.33,    // 0 = midnight, 0.25 = sunrise, 0.5 = noon, 0.75 = sunset (override ?t=)
+  DAY_LENGTH_S: 2160,         // T15 r19: a day is 36 min [P] (override ?daylen=<seconds> for demos)
+  DAY_FRACTION: 24 / 36,      // T15 r19: 24 min day, 12 min night
+  START_TIME_OF_DAY: 0.33,    // cycle fraction: 0.25 = sunrise, ~0.583 = noon, ~0.917 = sunset, 0/1 = mid-night (override ?t=)
 
   // --- Landmark (placeholder) ---
   LANDMARK_WORLD_X: 620,      // [P] placeholder position, about 1.3 km from spawn
@@ -43,7 +44,7 @@ export const CONFIG = {
 
   // --- Player ---
   EYE_HEIGHT: 1.6,
-  WALK_SPEED: 4.5,            // [P] m/s
+  WALK_SPEED: 3.0,            // D-011: canonical walking pace 3.0 m/s (matches T15 r4 band speed)
   GRAVITY: 22,                // [P] m/s^2
   GROUND_SNAP: 0.6,           // keeps the player glued to the ground walking downhill
   MOUSE_SENSITIVITY: 0.0022,  // rad per pixel (pointer lock)
@@ -61,11 +62,15 @@ export const CONFIG = {
   HEAVY_HOLD_S: 0.4,          // T15 F: Strike hold >= 0.4 s = heavy (log only in B1)
 };
 
-// URL overrides for testing: ?seed=, ?t=, ?debug=1, ?touch=1
+// URL overrides for testing: ?seed=, ?t=, ?daylen=, ?debug=1, ?touch=1
 export function readUrlOverrides() {
   const q = new URLSearchParams(location.search);
   const out = {};
-  if (q.has('seed')) out.SEED = parseInt(q.get('seed'), 10) || CONFIG.SEED;
+  if (q.has('seed')) {                       // ?seed=0 is a valid seed (B1 review N-3)
+    const n = parseInt(q.get('seed'), 10);
+    if (Number.isFinite(n)) out.SEED = n;
+  }
+  if (q.has('daylen')) { const d = parseFloat(q.get('daylen')); if (d > 0) out.DAY_LENGTH_S = d; }
   if (q.has('t')) out.START_TIME_OF_DAY = ((parseFloat(q.get('t')) % 1) + 1) % 1;
   if (q.has('upscale')) out.MAX_UPSCALE = Math.max(0, parseFloat(q.get('upscale')) || 0);
   out.debug = q.get('debug') === '1';

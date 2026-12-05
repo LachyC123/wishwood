@@ -5,6 +5,12 @@
 //   Use 48 dp (above Guard), Sip 48 dp (top of the arc, >= 56 dp from Dodge, Guard and Use),
 //   Pack 48 dp (top-right). Layout lives in style.css (all offsets include safe-area insets + 24 dp).
 // - A touch that starts on a button never becomes look or move. No swipes, no chords.
+// B1 review fixes:
+// - M-1: stick deflection is measured from where the thumb landed, and the knob is drawn from the
+//   (clamped) stick centre, so a resting thumb anywhere gives zero movement.
+// - M-2: stick/look listen on the canvas itself and only take touch/pen pointers. There is no
+//   full-screen overlay, so mouse clicks still reach the canvas (pointer lock, mouse look) on
+//   touchscreen laptops. main.js attaches this only after a real touch (or ?touch=1).
 import { CONFIG } from './config.js';
 
 const BUTTONS = [
@@ -16,24 +22,43 @@ const BUTTONS = [
   { id: 'pack', label: 'Pack' },
 ];
 
+// Phone-like = only coarse pointers (no mouse or trackpad). Used for the landscape-only rule
+// (OD12) from the first frame; the touch UI itself still waits for a real touch (B1 review M-2).
+export function isPhoneLike() {
+  return !!(window.matchMedia && matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches);
+}
+
+// Landscape only (OD12): in portrait, show the rotate overlay and block input.
+export function guardPortrait(input) {
+  document.body.classList.add('phone');
+  const hint = document.getElementById('hint');
+  if (hint) hint.style.display = 'none';   // "click to look" means nothing on a phone
+  const check = () => {
+    const p = window.innerHeight > window.innerWidth;
+    input.enabled = !p;
+    if (p) { input.stickMove.x = 0; input.stickMove.y = 0; input.releaseAll('portrait'); }
+  };
+  window.addEventListener('resize', check);
+  window.addEventListener('orientationchange', check);
+  check();
+}
+
 export function isTouchDevice(force) {
   if (force) return true;
   return (window.matchMedia && matchMedia('(pointer: coarse)').matches) || navigator.maxTouchPoints > 0;
 }
 
-export function attachTouch(input, root, { allowMouse = false } = {}) {
+export function attachTouch(input, root, { allowMouse = false, surface } = {}) {
   document.body.classList.add('touch');
 
-  const layer = document.createElement('div');
-  layer.id = 'touch-layer';
-  root.appendChild(layer);
+  const layer = surface;   // the game canvas: receives stick and look touches
 
   const base = document.createElement('div');
   base.id = 'stick-base';
   const knob = document.createElement('div');
   knob.id = 'stick-knob';
   base.appendChild(knob);
-  layer.appendChild(base);
+  root.appendChild(base);
 
   // Safe-area probe: read env(safe-area-inset-*) as pixels.
   const probe = document.createElement('div');
@@ -49,7 +74,7 @@ export function attachTouch(input, root, { allowMouse = false } = {}) {
   window.addEventListener('resize', readSafe);
 
   const okPointer = (e) => e.pointerType === 'touch' || e.pointerType === 'pen' || (allowMouse && e.pointerType === 'mouse');
-  let stick = null;  // { id, cx, cy }
+  let stick = null;  // { id, cx, cy, ox, oy }: drawn centre + (touch-down point - centre)
   let look = null;   // { id, x, y }
   const R = CONFIG.STICK_RADIUS;
   const M = CONFIG.SAFE_MARGIN;
@@ -64,7 +89,9 @@ export function attachTouch(input, root, { allowMouse = false } = {}) {
       // Spawn the stick where the thumb lands, kept >= 24 dp inside the safe area.
       const cx = Math.min(Math.max(e.clientX, safe.l + M + R), window.innerWidth / 2 - R);
       const cy = Math.min(Math.max(e.clientY, safe.t + M + R), window.innerHeight - safe.b - M - R);
-      stick = { id: e.pointerId, cx, cy };
+      // Deflection is measured from the touch-down point, so landing outside the clamp zone
+      // (e.g. the bottom-left corner) gives zero movement until the thumb actually moves.
+      stick = { id: e.pointerId, cx, cy, ox: e.clientX - cx, oy: e.clientY - cy };
       base.style.left = (cx - R) + 'px';
       base.style.top = (cy - R) + 'px';
       base.classList.add('on');
@@ -77,7 +104,7 @@ export function attachTouch(input, root, { allowMouse = false } = {}) {
   });
 
   function moveStick(x, y) {
-    let dx = x - stick.cx, dy = y - stick.cy;
+    let dx = x - stick.ox - stick.cx, dy = y - stick.oy - stick.cy;
     const len = Math.hypot(dx, dy);
     if (len > R) { dx *= R / len; dy *= R / len; }
     knob.style.transform = `translate(${dx}px, ${dy}px)`;
@@ -86,6 +113,7 @@ export function attachTouch(input, root, { allowMouse = false } = {}) {
   }
 
   layer.addEventListener('pointermove', (e) => {
+    if (!okPointer(e)) return;
     if (stick && e.pointerId === stick.id) moveStick(e.clientX, e.clientY);
     else if (look && e.pointerId === look.id) {
       const s = CONFIG.TOUCH_LOOK_SENSITIVITY;
@@ -95,6 +123,7 @@ export function attachTouch(input, root, { allowMouse = false } = {}) {
   });
 
   const end = (e) => {
+    if (!okPointer(e)) return;
     if (stick && e.pointerId === stick.id) {
       stick = null;
       input.stickMove.x = 0; input.stickMove.y = 0;
@@ -127,7 +156,7 @@ export function attachTouch(input, root, { allowMouse = false } = {}) {
       e.stopPropagation();           // a touch that starts on a button never becomes look/move
       el.setPointerCapture?.(e.pointerId);
       el.classList.add('down');
-      if (b.id === 'strike') input.strikeDown();
+      if (b.id === 'strike') input.strikeDown(e.timeStamp);
       else if (b.id === 'guard') input.emit('guard-start', 'touch');
       else if (b.id === 'dodge') input.requestDodge('touch');
       else input.emit(b.id, 'touch');
@@ -136,7 +165,7 @@ export function attachTouch(input, root, { allowMouse = false } = {}) {
       if (!el.classList.contains('down')) return;
       e.stopPropagation();
       el.classList.remove('down');
-      if (b.id === 'strike') input.strikeUp('touch');
+      if (b.id === 'strike') input.strikeUp('touch', e.timeStamp);
       else if (b.id === 'guard') input.emit('guard-end', 'touch');
     };
     el.addEventListener('pointerup', up);

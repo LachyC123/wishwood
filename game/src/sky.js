@@ -111,7 +111,9 @@ export class DayNight {
   // cameraPos: scene-space camera position (the dome and light follow the camera).
   update(dt, cameraPos) {
     this.t = (this.t + dt / CONFIG.DAY_LENGTH_S) % 1;
-    const th = (this.t - 0.25) * Math.PI * 2;      // sunrise at t = 0.25
+    // T15 r19: the sun is up for DAY_FRACTION of the cycle (24 of 36 min), from t = 0.25.
+    const D = CONFIG.DAY_FRACTION, u = ((this.t - 0.25) % 1 + 1) % 1;
+    const th = u < D ? Math.PI * u / D : Math.PI + Math.PI * (u - D) / (1 - D);
     this.sunDir.set(Math.cos(th), Math.sin(th) * Math.cos(TILT), Math.sin(th) * Math.sin(TILT)).normalize();
     const e = this.sunDir.y;
     this.elevation = e;

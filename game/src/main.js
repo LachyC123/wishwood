@@ -7,13 +7,14 @@ import { DayNight } from './sky.js';
 import { Landmark } from './landmark.js';
 import { Player } from './player.js';
 import { Input, attachDesktop } from './input.js';
-import { attachTouch, isTouchDevice } from './touch.js';
+import { attachTouch, guardPortrait, isPhoneLike } from './touch.js';
 import { DebugOverlay } from './debug.js';
 
 const over = readUrlOverrides();
 const seed = over.SEED ?? CONFIG.SEED;
 const startT = over.START_TIME_OF_DAY ?? CONFIG.START_TIME_OF_DAY;
 if (over.MAX_UPSCALE !== undefined) CONFIG.MAX_UPSCALE = over.MAX_UPSCALE;
+if (over.DAY_LENGTH_S !== undefined) CONFIG.DAY_LENGTH_S = over.DAY_LENGTH_S;
 
 const root = document.getElementById('app');
 const canvas = document.getElementById('view');
@@ -43,11 +44,21 @@ const input = new Input();
 const player = new Player(input, terrain);
 player.faceTowards(landmark.worldX, landmark.worldZ);
 
-const debug = new DebugOverlay(root, over.debug);
-const desktop = attachDesktop(input, canvas, { onToggleDebug: () => debug.toggle() });
-const touch = isTouchDevice(over.forceTouch);
+// Debug overlay + window.__wishwood exist only with ?debug=1 (B1 review S-2). The overlay starts
+// hidden; backquote toggles it.
+const debug = over.debug ? new DebugOverlay(root, false) : null;
+const desktop = attachDesktop(input, canvas, {
+  onToggleDebug: debug ? () => debug.toggle() : null,
+  mouseIsTouch: () => over.forceTouch,
+});
+// Touch UI appears on the first real touch (or ?touch=1), never just because the screen could be
+// touched: touchscreen laptops keep mouse + keyboard (B1 review M-2).
 let touchUi = null;
-if (touch) touchUi = attachTouch(input, root, { allowMouse: over.forceTouch });
+const enableTouch = () => {
+  if (touchUi) return;
+  touchUi = attachTouch(input, root, { allowMouse: over.forceTouch, surface: canvas });
+  hint.style.display = 'none';
+};
 
 // Action feedback: B1 buttons only log and flash.
 const toast = document.getElementById('toast');
@@ -64,9 +75,11 @@ input.on((action, source) => {
 });
 
 const hint = document.getElementById('hint');
-if (touch) hint.style.display = 'none';
+if (isPhoneLike()) guardPortrait(input);
+if (over.forceTouch) enableTouch();
+else window.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') enableTouch(); }, { capture: true });
 document.addEventListener('pointerlockchange', () => {
-  hint.style.display = desktop.isLocked() || touch ? 'none' : '';
+  hint.style.display = desktop.isLocked() || touchUi ? 'none' : '';
 });
 
 // Build the nearby world before the first frame, then stream under a time budget.
@@ -122,7 +135,7 @@ function frame(now) {
   if (fpsTime >= 0.5) { stats.fps = fpsFrames / fpsTime; stats.frameMs = 1000 * fpsTime / fpsFrames; fpsFrames = 0; fpsTime = 0; }
 
   if (toastT > 0) { toastT -= dt; if (toastT <= 0) toast.classList.remove('on'); }
-  debug.update(dt, getStats());
+  if (debug) debug.update(dt, getStats());
 }
 
 function getStats() {
@@ -142,12 +155,12 @@ function getStats() {
     lowW: pixel.lowW, lowH: pixel.lowH, canvasW: canvas.width, canvasH: canvas.height, dpr: pixel.dpr,
     touchUi: !!touchUi, inputEnabled: input.enabled, dodges: player.dodges,
     distanceWalked: player.distanceWalked, actionCounts: { ...input.actionCounts },
-    debugVisible: debug.visible, seed,
+    debugVisible: !!(debug && debug.visible), seed,
   };
 }
 
-// Test/debug hook (B1 only; remove or gate before release).
-window.__wishwood = {
+// Test/debug hook: only with ?debug=1 (B1 review S-2).
+if (over.debug) window.__wishwood = {
   getStats,
   teleport: (x, z) => { player.teleport(x, z); },
   setTimeOfDay: (t) => { sky.t = ((t % 1) + 1) % 1; },
