@@ -25,4 +25,3 @@ date,agent,task,event,points,note
 2026-12-05,designer,#15,core loop v2 approved at Gate 2,3,T15
 2026-12-05,critic,#17,flaw: touch stick deflects on touch-down (M-1),2,confirmed by Director
 2026-12-05,critic,#17,flaw: touchscreen laptops get no mouse-look (M-2),2,confirmed by Director
-2026-12-05,builder,#16,bugs reached review: 2 must-fix,-2,B1 FIX verdict (bugs caught before owner; logged for accountability)
