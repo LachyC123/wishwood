@@ -24,7 +24,7 @@ Designer · 2026-12-05 · task #19, fix loop 1 of 2. Replaces `pitches/T16-world
 8. Roads run from three gates to the R0 camps; tracks join camps outward and stop at the R1 camps. Nothing past R1 is trodden.
 
 ## 2 · The ten regions
-**Contrast:** giant body ≥40 L* from the dominant ground; a second tone (≥25% of silhouette) ≥40 L* from noon sky/fog [P] (CF-2, CF-23). Wildlife is unattackable. Field sentries = local stone; deep-keepers = interior stone; honour guard = the giant's material. Beasts share 5 rigs [P] (canine, low quadruped, skink, crab, ape).
+**Contrast:** giant body ≥40 L* from the dominant ground; a second tone (≥25% of silhouette) ≥40 L* from noon sky/fog [P] (CF-2; pale fog-region giants CF-23). Wildlife is unattackable. Field sentries = local stone; deep-keepers = interior stone; honour guard = the giant's material. Beasts share 5 rigs [P] (canine, low quadruped, skink, crab, ape).
 
 | Region (ring, bearing) | Ground L* → giant | Weather · sound | Wildlife · beasts · field/keeper stone | Landmarks | Deep interior | Camp |
 |---|---|---|---|---|---|---|
@@ -39,20 +39,22 @@ Designer · 2026-12-05 · task #19, fix loop 1 of 2. Replaces `pitches/T16-world
 | **Stackcoast** (R2, 120-240°) | slate, kelp 30 → pale | sea fog, gales · surf, terns | seals · scuttle crabs · barnacled basalt / coral | Bellstacks (three 80 m stacks); Upturned Hull (30 m wreck) | Tidewarrens: sea caves → smugglers' tunnels → kelp cathedral (D1-D4) | shell-gatherers, beach top |
 | **Stoneforest** (R2, 240-360°) | pale stone trunks 75 → dark | still air, cold fog · wind tones in trunks | rock doves · crag baboons · petrified wood / fossil | Grandfather Trunk (150 m, tallest in the land); Fallen Giant (400 m trunk bridge) | Taproots: hollow roots → stonecutters' halls → fossil halls (D1-D4) | stone-cutters, inner edge |
 
-**Giants.** Rank = lair distance (T15 r28). Size = 5.0 + (rank−1)/3 m [P]. D dodge-move · G guard-move · O opening (T15 r23; geometry CF-10, tells CF-23). Habitat feeds rule 33.
+**Giants.** Rank = lair distance (T15 r28). Size = 5.0 + (rank−1)/3 m [P]. Habitat feeds rule 33. **Tells follow T20 r15-19 (D-012).** Sizes: ⌀ = full width; r = radius, from the committed aim point or, if "centred", from the giant's centre. **Ds** strike dodge-move: any point covered ≤0.1 s, ≥⌀1.4 at the aim. **Dl** lane dodge-move: edge ≤2.2 m from the aim, moving ≥6 m/s. **G** guard-move, ≥0.4 s: aimed r ≥2.6 (⌀ ≥5.2), or centred r ≥ S + E + 2.6 (r19). **O** opening ≥0.8 s. Nothing lands in between. Aimed moves step, lunge or roll to cover S + E (r19). Moves in a chain land ≥0.7 s apart (dodge cycle). Every tell keeps a moving part in the eye band (T15 r27).
 
-| G | Giant · size | Body / second tone | Moves → answer | Follower | Day / sleep |
+| G | Giant · size | Body / second tone | Moves (kind, geometry) | Follower | Day / sleep |
 |---|---|---|---|---|---|
-| 1 | **Saltback** 5.0 | soot-black pangolin / salt-crusted seams | ring-roll, 4 m ball D; rear-slam D; plate shed, 8 m G; uncurl O | glasswing larks | flat / shore |
-| 2 | **Hushpaw** 5.3 | bone-pale lynx / black tufts, spine stripe | mist pounce (roots creak 0.5 s ahead) D; three-swipe G; trunk shake, 6 m G; paw-lick O | ravens | crest / crest |
-| 3 | **Bellows** 5.7 | chalk-white toad / black throat bands | tongue lash D; belly-flop, 7 m G; throat-boom ring G; gulp air O | pip-frogs | shore / flat |
-| 4 | **Barrowhorn** 6.0 | black shag ox / pale horn crown | charge D; horn sweep, 6 m G; stamp quake G; snort O | burr-finches | crest / flat |
-| 5 | **Dustfrill** 6.3 | ivory monitor lizard / rust frill | bite lunge D; tail whip D; sand-cone hiss G; sun-bask O | cliff swifts | flat / crest |
-| 6 | **Simmer** 6.7 | white salamander / black spots | tongue snap D; tail sweep D; steam burst, 7 m G; soak O | pumice crabs | shore / shore |
-| 7 | **Hedgemother** 7.0 | white badger / black face bands | burrow-burst (ripples 0.5 s ahead) D; claw-rake G; barge D; grooming O | magpies | flat / forest edge |
-| 8 | **Sootmane** 7.3 | black wolverine / cream stripe | leap-pounce D; snow-dig spray G; bite-shake G; pant O | snow buntings | crest / crest |
-| 9 | **Hullbearer** 7.7 | ivory hermit crab / black capsized-hull shell | pincer snap D; sidelong rush D; hull spin, 7 m G; retreat O | hermit crablets | shore / shore |
-| 10 | **Eldertread** 8.0 | basalt-black tortoise / living pines on shell | beak lunge D; tail club D; stamp quake, 10 m G; withdraw O | grey goats | flat / crest |
+| 1 | **Saltback** 5.0 | soot-black pangolin / salt-crusted seams | ring-roll Dl (ball ⌀4, edge 2.0, 2-3 passes); rear-slam Ds ⌀3; plate shed G ⌀8 aimed, 0.8 s; uncurl O | glasswing larks | flat / shore |
+| 2 | **Hushpaw** 5.3 | bone-pale lynx / black tufts, spine stripe | mist pounce Ds ⌀2.4 (mist thins within 8 m, so her crouch and spring stay seen; roots creak 0.5 s ahead); three-swipe 3 × Ds ⌀2; trunk shake G ⌀6 aimed debris, 0.6 s; paw-lick O | ravens | crest / crest |
+| 3 | **Bellows** 5.7 | chalk-white toad / black throat bands | tongue lash Ds ⌀1.4; belly-flop G ⌀7 aimed, 0.6 s; throat-boom Ds (centred ring 1.4 m thick at ≥14 m/s = 0.1 s per point, out to r 11); gulp air O | pip-frogs | shore / flat |
+| 4 | **Barrowhorn** 6.0 | black shag ox / pale horn crown | charge Dl ⌀3; horn sweep Ds; stamp quake G centred r 13, S ≤5, shakes 0.5 s; snort O | burr-finches | crest / flat |
+| 5 | **Dustfrill** 6.3 | ivory monitor lizard / rust frill | bite lunge Ds ⌀1.4; tail whip Ds; sand-cone hiss G ⌀6 aimed, 0.6 s; sun-bask O | cliff swifts | flat / crest |
+| 6 | **Simmer** 6.7 | white salamander / black spots | tongue snap Ds ⌀1.4; tail sweep Ds; steam burst G ⌀7 aimed, 0.6 s; soak O | pumice crabs | shore / shore |
+| 7 | **Hedgemother** 7.0 | white badger / black face bands | burrow-burst Dl ⌀2 (re-told: her back ploughs a ≥1.2 m earth wave in the eye band); claw-rake G (dig flurry ⌀6 aimed, 0.5 s); barge Dl ⌀3; grooming O | magpies | flat / forest edge |
+| 8 | **Sootmane** 7.3 | black wolverine / cream stripe | leap-pounce Ds ⌀2.4; snow-dig spray G ⌀6 aimed, 0.6 s; bite-shake Ds ⌀1.4 (shakes only after a hit); pant O | snow buntings | crest / crest |
+| 9 | **Hullbearer** 7.7 | ivory hermit crab / black capsized-hull shell | pincer snap Ds ⌀1.4; sidelong rush Dl ⌀4; hull spin G (centred spray r 11, S ≤5, 0.5 s); retreat O | hermit crablets | shore / shore |
+| 10 | **Eldertread** 8.0 | basalt-black tortoise / living pines on shell | beak lunge Ds ⌀1.4; tail club Ds; stamp quake G centred r 12, S ≤6, shakes 0.5 s; withdraw O | grey goats | flat / crest |
+
+Centred G radii [A], with E from r19 (G4 4.94, G9 3.04, G10 2.92 m) and S [P] from the giant's centre: Barrowhorn 5 + 4.94 + 2.6 = 12.5 → r 13; Hullbearer 5 + 3.04 + 2.6 = 10.6 → r 11; Eldertread 6 + 2.92 + 2.6 = 11.5 → r 12. Bellows' ring reaches S + E + 0.7 = 5 + 5.06 + 0.7 = 10.8 → r 11. Whether S clears each body's collision stand-off is checked on the Stage 4 bench (CF-30). Lane edges = ⌀/2 (1.0-2.0 ≤ 2.2). Pale fog-region colours stay CF-23.
 
 **16 finds by tier:** Lantern Saltglass D1 · Spyglass Redcut outdoors (cliff dwellings) · made Hookblade / Sickles / Pike: Saltglass / Hollowpines / Reedmere D3 · made Maul Wildorchards D2 · old Maul Saltglass D4 · old Pike / Hookblade: Goldenfell / Ashfields D3 · old Sickles Stackcoast D2 · tins Redcut D4, Wildorchards D4, Rimefells D3 · old Staff / Elder Heartwood / Elder Windbone: Stoneforest / Rimefells / Stackcoast D4. Every region holds ≥1. Hives: 3 per region by scatter [P].
 
@@ -88,7 +90,7 @@ Daylight walks, shortcuts open (targets [P], baker-checked vs T15 r8): Lantern 6
 
 17. **Lair:** the Salt Bell, a 40 m dome, 14 m high, glassy floor, brine ring. Threshold west; way-up wall east, in view across the sleeping giant. On first crossing it slumps (3 s rubble slide, daylit ramp, all in the interior scene); Saltback wakes at 8 m in [P]. Leaving either way is a living retry (T15 r11).
 18. **Enemies** by scatter (own seed per type, physical exclusions only, same count on every device): salt jackals 7 packs of 3 by day / 14 by night; 12 field sentries; 3 honour-guard pairs [P]. Night mix 42/12/6 = 70/20/10 [A] (day mix CF-26). ≈6 cairns [A], 3 hives, 6 lark flocks, 4 stiltcrane groups [P]. Keepers per rule 35.
-19. **Fight:** G1 400 HP, hit 40, tell 1.20 s (T15). Rolls 2-3 rings (D, lock on ball centre) → uncurls (O ≥0.8 s); rear-slam if you're ≤6 m in front (D); sheds plates at 25/50/75% and on 1 in 4 uncurls [P] (G). Made Hookblade 29 strikes; Staff 40 jabs [A]. **Yield:** she bows and climbs the ramp; the surface mouth breaks giant-wide; she grazes the pan by day, sleeps on the Old Shore; the honour guard kneels; cairns rise; salt-gatherers walk the east road; larks nest on Kettlehill.
+19. **Fight:** G1 400 HP, hit 40, tell 1.20 s (T15). Rolls 2-3 rings ≥0.7 s apart (Dl, lock on ball centre) → uncurls (O ≥0.8 s); rear-slam if you're ≤6 m in front (Ds); sheds plates at 25/50/75% and on 1 in 4 uncurls [P] (G). Made Hookblade 29 strikes; Staff 40 jabs [A]. **Yield:** she bows and climbs the ramp; the surface mouth breaks giant-wide; she grazes the pan by day, sleeps on the Old Shore; the honour guard kneels; cairns rise; salt-gatherers walk the east road; larks nest on Kettlehill.
 
 ## 5 · Carry-forwards closed
 **CF-9 → face-cut entrances only.**
@@ -152,7 +154,8 @@ Slice ≈ 3 h of play [A] (112 min interior route, ~35 min outdoors, fights).
 ## Changes from v1
 - **M-1** plume cut; nothing outdoors reacts (30, beat 4). **M-2** exact shuffle null, Bonferroni over 39 statistics, ≤1% suite false-fail with reason, 6 planted mutants, S from a toy simulation, never per-seed (24-25, 35b). **r7** ≥1 piece per interior, 132 at +1.5 (27).
 - **D-011:** six §1 amendments kept; S-4 every collision type, built-door box, "nearest unused" (21, 23, 30); S-5a baker constraint (31); 3.0 m/s, 65° vertical FOV px at 16:9 and 2.2:1, 36-min day, CF-20 (header, 7, 10, 14); N-1 (3); N-8 r31 wording.
-- One-liners: N-3 (34), N-6 (11), N-9 (5), N-10 (9), S-8 counted places (2), S-7 illustrative timings (12), Spyglass angle. Carried: S-1 CF-19, S-3 CF-21, S-5b CF-22, S-6 CF-23, S-7 CF-24, S-8 CF-25, N-2 CF-26.
+- **D-012 tells:** one corrected tell table to T20 r15-19 and §8: sweeps/swipes relabelled Ds (Hedgemother's rake sustained as G), thin strikes ⌀1.4, Bellows' ring and Sootmane's bite → Ds, centred spin/quakes with radius stated and sized to r19 (Eldertread r 12, not "10 m"), mist pounce and burrow-burst re-told to r27, chains ≥0.7 s apart, one ⌀/r convention (§2).
+- One-liners: N-3 (34), N-6 (11), N-9 (5), N-10 (9), S-8 counted places (2), S-7 illustrative timings (12), Spyglass angle. Carried: S-1 CF-19, S-3 CF-21, S-5b CF-22, S-6 colours CF-23 (tells fixed here), S-7 CF-24, S-8 CF-25, N-2 CF-26.
 
 ```
 HANDOFF
@@ -162,7 +165,7 @@ status:   ready-for-review
 files:    pitches/T16-world-v2.md
 summary:  M-1 plume cut. M-2 tests 24/25 + keeper audit: exact within-seed shuffle null, Bonferroni over 39 stats, <=1% suite false-fail,
           6 planted mutants, S = 1,000, never per-seed. r7: >=1 piece per interior (132 at +1.5). D-011 rulings applied.
-evidence: reviews/T17-world.md; tracker/decisions.csv D-011; game/src/config.js; toy simulation SIMPATH (rule 25c).
+evidence: reviews/T17-world.md, T21-player.md; pitches/T20-player.md §3, §8; decisions D-011, D-012; game/src/config.js; toy simulation SIMPATH (rule 25c).
           Toy model, not the real generator: real power UNVERIFIED until the Saltglass generator runs.
 open:     none for the owner. Director: T15 r7 piece value +2 -> +1.5 (keeps the +100 full-set gain).
 ```
