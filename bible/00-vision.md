@@ -71,5 +71,6 @@ finding them and the weapons and items you uncover along the way.
     vast land). The premise, tone and content stay original.
 
 ## Status
-- Stage: **1 · Concept & pillars** (in progress)
+- Stage: **2 · Core loop & systems** (in progress)
+- Gate 1: **passed** (bible/01-pillars.md)
 - Gate 0: **passed**
