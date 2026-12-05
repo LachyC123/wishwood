@@ -70,6 +70,12 @@ finding them and the weapons and items you uncover along the way.
 15. **Sharing a structure with Shadow of the Colossus is accepted as mood only** (finding giant creatures across a
     vast land). The premise, tone and content stay original.
 
+## Owner decisions, round 5 (2026-12-05, decision D-005)
+16. **Core loop direction:** merge built on Pitch B. B's weapon families, camp swap, relic track, tell
+    heights and 3-layer saves, plus A's death model (a find is safe once picked up), Lantern and Spyglass.
+    "No sky in the deep" is attrition only (no camping, no heal refill). Traversal tools wait for Stage 4.
+17. **Phone saves:** prompt Home Screen install, and offer an exportable save code as backup. No accounts.
+
 ## Status
 - Stage: **2 · Core loop & systems** (in progress)
 - Gate 1: **passed** (bible/01-pillars.md)

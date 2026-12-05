@@ -4,3 +4,4 @@ date,decision_id,stage,decision,options,chosen,accepted_as_is,brief_link
 2026-12-05,D-002,1-concept,Premise pick + phone orientation,A caretaker / B adventurer; landscape-only?,B "Past the Last Hill"; landscape only,yes,pitches/T5-B.md
 2026-12-05,D-003,1-concept,Bosses yield? camps? SotC structure echo?,suggested: yield / cheap camps / accept as mood,all suggestions approved,yes,chat
 2026-12-05,D-004,1-concept,GATE 1: premise + 3 pillars,approve / redo,approved (Kettlehill kept as working name; name search before public),yes,tracker/briefs/D-004.md
+2026-12-05,D-005,2-core-loop,Core loop direction + phone saves,merge on B / A / B; save options,merge on B; Home Screen + save code,yes,tracker/briefs/D-005.md
