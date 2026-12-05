@@ -76,6 +76,8 @@ finding them and the weapons and items you uncover along the way.
     "No sky in the deep" is attrition only (no camping, no heal refill). Traversal tools wait for Stage 4.
 17. **Phone saves:** prompt Home Screen install, and offer an exportable save code as backup. No accounts.
 
+18. **No sip refill on a lair retry.** You retry with the sips you carried in. To refill, walk back up to camp (D-006).
+
 ## Status
 - Stage: **2 · Core loop & systems** (in progress)
 - Gate 1: **passed** (bible/01-pillars.md)
