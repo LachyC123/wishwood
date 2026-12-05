@@ -53,3 +53,10 @@ Each becomes a task card when its stage starts.
 | CF-28 | 40° face-material rule binds Stage 5 art; the Rim's unique cliff style is exempt | 5 Art/tech |
 | CF-29 | On-device check: Safari edge swipe popstate + Chromium history re-push (iPhone + Android) | 5 Art/tech |
 | CF-30 | Terrain clean-up pass for the reach audit (~115 face specks/km², ~30 walled-in patches/km² on B1 terrain) | 5 Art/tech |
+
+## From build B2 (#18)
+| ID | Item | Stage |
+|---|---|---|
+| CF-31 | 55 FPS gate: real-device measurement (desktop GPU + phone) and auto-quality fallback (upscale=1); B1/B2 headless 19-50 FPS only | 5 Art/tech |
+| CF-32 | Giant reads very dark head-on; flaked plates hard to see from the front | 5 Art/tech |
+| CF-33 | Save uses localStorage; 3-layer IndexedDB design (T15 §G) not built | 6 Slice |
