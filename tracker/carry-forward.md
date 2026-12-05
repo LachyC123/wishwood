@@ -45,3 +45,11 @@ Each becomes a task card when its stage starts.
 | CF-24 | First 10 min: sentry/jackal fights are luck; three equal beacons ~1 km is the even layout T2 F1 flags; first interiors likely empty | 6 Slice / 7 Playtest |
 | CF-25 | "~150 places" underived (lists give ~85); slice reward rate ~2x world; 8.1 km D4 spine for one find; ~30 townsfolk vs T10 scope | 3 World / 6 Slice |
 | CF-26 | Day vs night enemy mix (54/31/15 by day, 70/20/10 only at night) | 4 Player |
+
+## From reviews/T21-player.md
+| ID | Item | Stage |
+|---|---|---|
+| CF-27 | Playtest question: walking-only movement over ~27 h feels good? (no jump/climb/sprint) | 7 Playtest |
+| CF-28 | 40° face-material rule binds Stage 5 art; the Rim's unique cliff style is exempt | 5 Art/tech |
+| CF-29 | On-device check: Safari edge swipe popstate + Chromium history re-push (iPhone + Android) | 5 Art/tech |
+| CF-30 | Terrain clean-up pass for the reach audit (~115 face specks/km², ~30 walled-in patches/km² on B1 terrain) | 5 Art/tech |
