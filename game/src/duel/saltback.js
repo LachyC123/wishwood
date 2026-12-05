@@ -25,7 +25,7 @@ const CLAW_WIND = new THREE.Vector3(0, 3.3, 2.3);   // last 0.5 s: wind-up above
 const CLAW_HIT = new THREE.Vector3(0, 0.15, 3.0);
 const BALL_Y = G.ballRadius;    // ball centre 2.0 m: inside the eye band
 
-const COL_PLATE = new THREE.Color(0x2b2724);
+const COL_PLATE = new THREE.Color(0x3b352f);   // a shade above the body so the scale pattern reads
 const COL_FLAKED = new THREE.Color(0xd9d1bd);
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -86,14 +86,14 @@ export class Saltback {
 
     // 20 back plates in one instanced mesh (one draw call). Flank rows sit in the eye band
     // (y 1.3-2.1): they are the plate-shed tell bones.
-    this.plates = new THREE.InstancedMesh(new THREE.BoxGeometry(0.14, 0.8, 0.55), this.plateMat, G.plates);
+    this.plates = new THREE.InstancedMesh(new THREE.BoxGeometry(0.32, 0.8, 0.55), this.plateMat, G.plates); // thick scales stick out past the silhouette, so flakes read from the front too
     this.plateBase = [];
     const rows = [-1.2, -0.6, 0, 0.6, 1.2];
     const cols = [
-      { x: -1.18, y: 1.7, rz: 0, nx: -1, ny: 0 },
-      { x: -0.55, y: 2.72, rz: Math.PI / 2 - 0.35, nx: -0.34, ny: 0.94 },
-      { x: 0.55, y: 2.72, rz: -(Math.PI / 2 - 0.35), nx: 0.34, ny: 0.94 },
-      { x: 1.18, y: 1.7, rz: 0, nx: 1, ny: 0 },
+      { x: -1.25, y: 1.7, rz: 0, nx: -1, ny: 0 },
+      { x: -0.55, y: 2.8, rz: Math.PI / 2 - 0.35, nx: -0.34, ny: 0.94 },
+      { x: 0.55, y: 2.8, rz: -(Math.PI / 2 - 0.35), nx: 0.34, ny: 0.94 },
+      { x: 1.25, y: 1.7, rz: 0, nx: 1, ny: 0 },
     ];
     for (const z of rows) for (const c of cols) this.plateBase.push({ x: c.x, y: c.y, z, rz: c.rz, nx: c.nx, ny: c.ny, flank: c.rz === 0 });
     this.plates.position.set(-PIVOT.x, -PIVOT.y, -PIVOT.z);

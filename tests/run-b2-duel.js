@@ -151,7 +151,9 @@ function phoneVerbs(page, cdp, B) {
   const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: [...active.values()].map((p) => ({ ...p, radiusX: 4, radiusY: 4, force: 1 })) });
   const down = async (id, x, y) => { active.set(id, { id, x, y }); await send('touchStart'); };
   const move = async (id, x, y) => { active.set(id, { id, x, y }); await send('touchMove'); };
-  const up = async (id) => { active.delete(id); await send('touchEnd'); };
+  // CDP: touchEnd carries no points and ends them all; to lift one finger of several, send a
+  // touchMove listing only the fingers still down.
+  const up = async (id) => { active.delete(id); await send(active.size ? 'touchMove' : 'touchEnd'); };
   const tap = async (id, b, ms = 60) => { await down(id, b.cx, b.cy); await sleep(ms); await up(id); };
   return {
     name: 'phone',
@@ -436,24 +438,32 @@ async function runDesktop(browser, base) {
   r.checks.mouseLookTurns = Math.abs((yaw2 - yaw1) + 0.22) < 0.01;
 
   // Real mouse path under pointer lock: LMB strikes hit, RMB guard blocks a plate shed.
+  // (Slow: headless runs at ~1-4 fps while locked, so generous timeouts.)
   r.fpsPointerLocked = await measureFps(page, 3000);
-  await setupFront(page);
-  const hp0 = (await S(page)).giant.hp;
-  for (let i = 0; i < 3; i++) {
-    await page.mouse.down({ button: 'left' }); await sleep(60); await page.mouse.up({ button: 'left' });
-    await page.waitForFunction(() => !window.__wishwood.getStats().player.acting, null, { timeout: 20000 });
+  try {
+    await setupFront(page);
+    const hp0 = (await S(page)).giant.hp;
+    for (let i = 0; i < 2; i++) {
+      await page.mouse.down({ button: 'left' }); await sleep(60); await page.mouse.up({ button: 'left' });
+      await sleep(300);
+      await page.waitForFunction(() => !window.__wishwood.getStats().player.acting, null, { timeout: 60000, polling: 250 });
+    }
+    s = await S(page);
+    r.mouseUnderLock = { strikes: s.player.stats.strikes, heavies: s.player.stats.heavies, giantHpDrop: hp0 - s.giant.hp };
+    r.checks.mouseLmbStrikesHit = s.giant.hp < hp0 && s.player.stats.hits >= 1;
+    const n0 = (await D(page, 'events')).length;
+    await D(page, 'forceMove', 'shed');
+    await page.mouse.down({ button: 'right' });
+    const ev = await waitAttackDone(page, 'shed', n0, 90000);
+    s = await S(page);
+    await page.mouse.up({ button: 'right' });
+    r.mouseUnderLock.shed = { result: ev && ev.result, health: s.player.health };
+    r.checks.mouseRmbGuardBlocks = !!ev && ev.result === 'guarded' && s.player.health === 100;
+  } catch (e) {
+    r.mouseUnderLockError = String(e.message || e).split('\n')[0];
+    r.checks.mouseLmbStrikesHit = r.checks.mouseLmbStrikesHit || false;
+    r.checks.mouseRmbGuardBlocks = false;
   }
-  s = await S(page);
-  r.mouseUnderLock = { strikes: s.player.stats.strikes, heavies: s.player.stats.heavies, giantHpDrop: hp0 - s.giant.hp };
-  r.checks.mouseLmbStrikesHit = s.giant.hp < hp0 && s.player.stats.hits >= 1;
-  let n0 = (await D(page, 'events')).length;
-  await D(page, 'forceMove', 'shed');
-  await page.mouse.down({ button: 'right' });
-  const ev = await waitAttackDone(page, 'shed', n0, 40000);
-  s = await S(page);
-  await page.mouse.up({ button: 'right' });
-  r.mouseUnderLock.shed = { result: ev && ev.result, health: s.player.health };
-  r.checks.mouseRmbGuardBlocks = !!ev && ev.result === 'guarded' && s.player.health === 100;
 
   // S-5: Guard ends on pointer-lock exit.
   await page.mouse.down({ button: 'right' });
@@ -520,6 +530,8 @@ async function runPhone(browser, base, deviceName, prefix) {
 
   try { await duelChecks(page, V, url, prefix, r); }
   catch (e) { r.error = String(e.stack || e).split('\n').slice(0, 3).join(' | '); r.checks.completedScript = false; r.lastStats = await S(page).catch(() => null); }
+  r.stuckButtons = await page.evaluate(() => [...document.querySelectorAll('.tbtn.down')].map((b) => b.id));
+  r.checks.noTouchButtonStuckDown = r.stuckButtons.length === 0;
   r.consoleErrors = log.errors;
   r.consoleWarnings = [...new Set(log.warnings)].slice(0, 10);
   r.checks.zeroConsoleErrors = log.errors.length === 0;

@@ -1,6 +1,6 @@
 {
   "test": "B1 engine skeleton",
-  "when": "2026-12-05T11:45:00.329Z",
+  "when": "2026-12-05T12:39:11.656Z",
   "playwrightChromium": "158.0.8127.88",
   "note": "Headless Chromium renders WebGL in software (SwiftShader). FPS here is measured-in-headless and NOT representative of real devices.",
   "runs": [
@@ -8,10 +8,16 @@
       "name": "desktop-1280x720",
       "checks": {
         "touchUiHidden": true,
+        "walkSpeed3": true,
+        "dayLength36minSplit24_12": true,
         "debugOverlayToggles": true,
         "walkedForward": true,
         "onGround": true,
         "dodgeDash": true,
+        "dodgeReportsOnlyRealDashes": true,
+        "guardEndsOnUnlock": true,
+        "guardEndsOnBlur": true,
+        "guardEndsOnHidden": true,
         "placeholderActionsLog": true,
         "dayNightCycle": true,
         "floatingOriginShift": true,
@@ -23,12 +29,22 @@
         "webgl2": true,
         "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
       },
-      "debugOverlayText": "FPS      31.0  (32.3 ms)\ndraws    21\ntris     37610\nchunks   44  (queue 0)\npos      0.0, 4.4, 0.0\norigin   0, 0  (shifts 0)\ntime     07:59\nrender   480x270 -> 1280x720 @1x",
+      "walkSpeed": {
+        "config": 3,
+        "fovY": 65,
+        "metresIn2sKeyHold": 6.1
+      },
+      "dayNight": {
+        "dayLengthS": 2160,
+        "dayFraction": 0.6666666666666666,
+        "sunUpSamplesOf36": 24
+      },
+      "debugOverlayText": "FPS      20.0  (50.0 ms)\ndraws    20\ntris     35562\nchunks   44  (queue 0)\npos      2.9, 1.2, -5.4\norigin   0, 0  (shifts 0)\ntime     07:55\nrender   480x270 -> 1280x720 @1x",
       "fpsWhileWalking": {
-        "frames": 161,
-        "seconds": 5.028,
-        "fps": 32,
-        "worstFrameMs": 599.9
+        "frames": 101,
+        "seconds": 5.005,
+        "fps": 20.2,
+        "worstFrameMs": 66.8
       },
       "afterWalk": {
         "drawCalls": 18,
@@ -37,65 +53,89 @@
         "chunkQueue": 0,
         "chunkBuilds": 44,
         "chunkUnloads": 0,
-        "maxChunkBuildMs": 3.7,
+        "maxChunkBuildMs": 6.7,
         "pos": {
-          "x": 20.46,
-          "y": -10.45,
-          "z": -37.96
+          "x": 17.25,
+          "y": -10.48,
+          "z": -31.99
         },
         "feetMinusGround": 0,
         "grounded": true,
-        "distanceWalked": 43.12,
+        "distanceWalked": 36.35,
         "origin": {
           "x": 0,
           "z": 0
         },
         "originShifts": 0,
-        "clock": "08:29",
+        "clock": "08:02",
         "render": "480x270 -> 1280x720 @dpr 1",
-        "landmarkDistance": 1263.4,
-        "gameFpsCounter": 36.8
+        "landmarkDistance": 1270.1,
+        "gameFpsCounter": 21.8
       },
       "dodge": {
         "dodges": 1,
         "dashMetres": 5
       },
+      "dodgeSpam": {
+        "dashes": 3,
+        "reported": 3
+      },
+      "guardRelease": {
+        "unlock": {
+          "locked": true,
+          "guardStart": 1,
+          "guardEndBeforeMouseUp": 1,
+          "guardEndTotal": 1
+        },
+        "blur": {
+          "locked": true,
+          "guardStart": 1,
+          "guardEndBeforeMouseUp": 1,
+          "guardEndTotal": 1
+        },
+        "hidden": {
+          "locked": true,
+          "guardStart": 1,
+          "guardEndBeforeMouseUp": 1,
+          "guardEndTotal": 1
+        }
+      },
       "afterTeleport": {
         "drawCalls": 17,
         "triangles": 31250,
-        "chunks": 41,
+        "chunks": 40,
         "chunkQueue": 0,
-        "chunkBuilds": 85,
+        "chunkBuilds": 84,
         "chunkUnloads": 44,
-        "maxChunkBuildMs": 3.7,
+        "maxChunkBuildMs": 8.4,
         "pos": {
-          "x": 2304.34,
-          "y": -4.6,
-          "z": 31.95
+          "x": 2302.89,
+          "y": -3.84,
+          "z": 34.63
         },
         "feetMinusGround": 0,
         "grounded": true,
-        "distanceWalked": 57.27,
+        "distanceWalked": 62.45,
         "origin": {
           "x": 2304,
           "z": 0
         },
         "originShifts": 1,
-        "clock": "08:10",
+        "clock": "07:58",
         "render": "480x270 -> 1280x720 @dpr 1",
-        "landmarkDistance": 2057.7,
-        "gameFpsCounter": 37.5,
+        "landmarkDistance": 2058,
+        "gameFpsCounter": 20.6,
         "cameraScenePos": {
-          "x": 0.34,
-          "z": 31.95
+          "x": -1.11,
+          "z": 34.63
         }
       },
       "consoleErrors": [],
       "consoleWarnings": [
-        "[.WebGL-0x192c003c3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-        "[.WebGL-0x192c003c3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-        "[.WebGL-0x192c003c3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-        "[.WebGL-0x192c003c3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+        "[.WebGL-0x324c0039c400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x324c0039c400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x324c0039c400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x324c0039c400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
       ],
       "worldLog": [
         "[world] floating origin shifted to 2304, 0"
@@ -109,12 +149,14 @@
       },
       "deviceScaleFactor": 3,
       "checks": {
+        "touchUiHiddenBeforeFirstTouch": true,
         "touchUiShown": true,
         "rotateOverlayHiddenInLandscape": true,
         "buttonsAtLeast48": true,
         "buttonSizesMatchT15": true,
         "buttonsInsideSafeArea24": true,
         "sipAtLeast56FromDodgeGuardUse": true,
+        "restingThumbInCornerDoesNotMove": true,
         "dragToLook": true,
         "stickWalkedForward": true,
         "onGround": true,
@@ -214,42 +256,51 @@
         "guard": 68.2,
         "use": 69.9
       },
-      "lookDragYawChange": -0.22,
+      "restingThumb": {
+        "at": {
+          "id": 7,
+          "x": 55,
+          "y": 313
+        },
+        "metresIn1s": 0,
+        "knob": "translate(0px, 0px)"
+      },
+      "lookDragYawChange": -0.1925,
       "fpsWhileWalking": {
-        "frames": 177,
-        "seconds": 5.016,
-        "fps": 35.3,
-        "worstFrameMs": 50.1
+        "frames": 104,
+        "seconds": 5.013,
+        "fps": 20.7,
+        "worstFrameMs": 83.4
       },
       "afterWalk": {
-        "drawCalls": 21,
-        "triangles": 37610,
+        "drawCalls": 22,
+        "triangles": 39658,
         "chunks": 44,
         "chunkQueue": 0,
         "chunkBuilds": 44,
         "chunkUnloads": 0,
-        "maxChunkBuildMs": 4.6,
+        "maxChunkBuildMs": 10.5,
         "pos": {
-          "x": 35.15,
-          "y": -13.73,
-          "z": -41.21
+          "x": 25.28,
+          "y": -11.78,
+          "z": -29.84
         },
         "feetMinusGround": 0,
         "grounded": true,
-        "distanceWalked": 54.2,
+        "distanceWalked": 39.15,
         "origin": {
           "x": 0,
           "z": 0
         },
         "originShifts": 0,
-        "clock": "08:32",
+        "clock": "08:05",
         "render": "480x218 -> 1500x684 @dpr 2",
-        "landmarkDistance": 1253.6,
-        "gameFpsCounter": 34.8
+        "landmarkDistance": 1268.2,
+        "gameFpsCounter": 16.9
       },
       "dodge": {
         "dodges": 1,
-        "metresIn600ms": 7.32
+        "metresIn600ms": 6.55
       },
       "actionCounts": {
         "dodge": 1,
@@ -272,12 +323,14 @@
       },
       "deviceScaleFactor": 2.625,
       "checks": {
+        "touchUiHiddenBeforeFirstTouch": true,
         "touchUiShown": true,
         "rotateOverlayHiddenInLandscape": true,
         "buttonsAtLeast48": true,
         "buttonSizesMatchT15": true,
         "buttonsInsideSafeArea24": true,
         "sipAtLeast56FromDodgeGuardUse": true,
+        "restingThumbInCornerDoesNotMove": true,
         "dragToLook": true,
         "stickWalkedForward": true,
         "onGround": true,
@@ -377,42 +430,51 @@
         "guard": 68.2,
         "use": 69.9
       },
-      "lookDragYawChange": -0.22,
+      "restingThumb": {
+        "at": {
+          "id": 7,
+          "x": 55,
+          "y": 331
+        },
+        "metresIn1s": 0,
+        "knob": "translate(0px, 0px)"
+      },
+      "lookDragYawChange": -0.1925,
       "fpsWhileWalking": {
-        "frames": 163,
-        "seconds": 5.014,
-        "fps": 32.5,
-        "worstFrameMs": 50.1
+        "frames": 94,
+        "seconds": 5.013,
+        "fps": 18.8,
+        "worstFrameMs": 83.3
       },
       "afterWalk": {
-        "drawCalls": 21,
-        "triangles": 37610,
+        "drawCalls": 22,
+        "triangles": 39658,
         "chunks": 44,
         "chunkQueue": 0,
         "chunkBuilds": 44,
         "chunkUnloads": 0,
-        "maxChunkBuildMs": 3.8,
+        "maxChunkBuildMs": 17.3,
         "pos": {
-          "x": 35.45,
-          "y": -13.66,
-          "z": -41.63
+          "x": 25.58,
+          "y": -11.9,
+          "z": -30.3
         },
         "feetMinusGround": 0,
         "grounded": true,
-        "distanceWalked": 54.72,
+        "distanceWalked": 39.7,
         "origin": {
           "x": 0,
           "z": 0
         },
         "originShifts": 0,
-        "clock": "08:33",
+        "clock": "08:06",
         "render": "480x200 -> 1726x720 @dpr 2",
-        "landmarkDistance": 1253.1,
-        "gameFpsCounter": 27.1
+        "landmarkDistance": 1267.7,
+        "gameFpsCounter": 18.2
       },
       "dodge": {
         "dodges": 1,
-        "metresIn600ms": 7.47
+        "metresIn600ms": 6.6
       },
       "actionCounts": {
         "dodge": 1,
@@ -442,6 +504,49 @@
       "consoleErrors": []
     },
     {
+      "name": "debug gating + seed 0",
+      "checks": {
+        "noHookWithoutDebugFlag": true,
+        "noOverlayWithoutDebugFlag": true,
+        "seedZeroIsValid": true,
+        "zeroConsoleErrors": true
+      },
+      "noDebug": {
+        "hook": "undefined",
+        "overlay": false
+      },
+      "seed0": 0,
+      "consoleErrors": []
+    },
+    {
+      "name": "touchscreen laptop 1366x768 hasTouch",
+      "checks": {
+        "touchUiHiddenUntilTouched": true,
+        "hintMatchesPointerType": true,
+        "canvasGetsMouse": true,
+        "mouseClickPointerLock": true,
+        "mouseDragTurnsCamera": true,
+        "touchUiAfterRealTouch": true,
+        "mouseStillLocksAfterTouchUi": true,
+        "zeroConsoleErrors": true
+      },
+      "maxTouchPoints": 1,
+      "media": {
+        "coarse": true,
+        "anyFine": false,
+        "phoneLike": true
+      },
+      "hintVisible": false,
+      "elementAtCentre": "view",
+      "mouseLook": {
+        "realDragYawDelta": 0,
+        "syntheticMovementX100YawDelta": -0.22,
+        "expected": -0.22
+      },
+      "elementAtCentreAfterTouch": "view",
+      "consoleErrors": []
+    },
+    {
       "name": "desktop-1280x720 ?upscale=1",
       "checks": {
         "cssPixelatedApplied": true,
@@ -449,10 +554,10 @@
         "zeroConsoleErrors": true
       },
       "fpsWhileWalking": {
-        "frames": 301,
+        "frames": 208,
         "seconds": 5.015,
-        "fps": 60,
-        "worstFrameMs": 33.4
+        "fps": 41.5,
+        "worstFrameMs": 50
       },
       "afterWalk": {
         "drawCalls": 18,
@@ -461,24 +566,24 @@
         "chunkQueue": 0,
         "chunkBuilds": 44,
         "chunkUnloads": 0,
-        "maxChunkBuildMs": 5.5,
+        "maxChunkBuildMs": 10.4,
         "pos": {
-          "x": 21.43,
-          "y": -10.25,
-          "z": -39.74
+          "x": 14.33,
+          "y": -9.02,
+          "z": -26.58
         },
         "feetMinusGround": 0,
         "grounded": true,
-        "distanceWalked": 45.15,
+        "distanceWalked": 30.2,
         "origin": {
           "x": 0,
           "z": 0
         },
         "originShifts": 0,
-        "clock": "08:27",
+        "clock": "08:02",
         "render": "480x270 -> 480x270 @dpr 0.375",
-        "landmarkDistance": 1261.3,
-        "gameFpsCounter": 60
+        "landmarkDistance": 1276.3,
+        "gameFpsCounter": 38.7
       },
       "cssImageRendering": "pixelated",
       "consoleErrors": []
@@ -491,10 +596,10 @@
         "zeroConsoleErrors": true
       },
       "fpsWhileWalking": {
-        "frames": 300,
-        "seconds": 5.004,
-        "fps": 59.9,
-        "worstFrameMs": 33.3
+        "frames": 219,
+        "seconds": 5.009,
+        "fps": 43.7,
+        "worstFrameMs": 50
       },
       "afterWalk": {
         "drawCalls": 19,
@@ -503,29 +608,31 @@
         "chunkQueue": 0,
         "chunkBuilds": 44,
         "chunkUnloads": 0,
-        "maxChunkBuildMs": 3.6,
+        "maxChunkBuildMs": 11.5,
         "pos": {
-          "x": 21.43,
-          "y": -10.25,
-          "z": -39.74
+          "x": 14.33,
+          "y": -9.02,
+          "z": -26.58
         },
         "feetMinusGround": 0,
         "grounded": true,
-        "distanceWalked": 45.15,
+        "distanceWalked": 30.2,
         "origin": {
           "x": 0,
           "z": 0
         },
         "originShifts": 0,
-        "clock": "08:27",
+        "clock": "08:02",
         "render": "480x218 -> 480x218 @dpr 0.64",
-        "landmarkDistance": 1261.3,
-        "gameFpsCounter": 60
+        "landmarkDistance": 1276.3,
+        "gameFpsCounter": 42
       },
       "cssImageRendering": "pixelated",
       "consoleErrors": []
     }
   ],
   "failedChecks": [],
+  "checksTotal": 72,
+  "checksPassed": 72,
   "pass": true
 }
