@@ -32,3 +32,5 @@ date,agent,task,event,points,note
 2026-12-05,critic,#24,flaw: mend clock leaves outdoor-death cracks unmendable (M-1R player v2),2,confirmed by Director
 2026-12-05,critic,#26,flaw: second death while cracked shrinks the mend (M-1 final),2,confirmed by Director
 2026-12-05,designer,#20,player design adopted at Gate 4 (director),3,T20-v2
+2026-12-05,critic,#23,flaw: rear-slam can be walked out of (M-1 build B2),2,confirmed by Director
+2026-12-05,critic,#23,flaw: canon 8 m shed contradicts one-answer rule (M-2 Bible),2,confirmed by Director
