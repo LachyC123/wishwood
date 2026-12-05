@@ -33,3 +33,15 @@ Each becomes a task card when its stage starts.
 | CF-16 | Rendering both scenes at entrances; save-write cost on phones | 5 Art/tech |
 | CF-17 | Weapon reach and identity (Pike lost its drawback) | 4 Player |
 | CF-18 | Log changes to the accepted concept in the Bible | Director |
+
+## From reviews/T17-world.md
+| ID | Item | Stage |
+|---|---|---|
+| CF-19 | Short interiors mostly empty; ~85% of interior time is passage with only statue keepers (NN6 per interior) | 3 World / 6 Slice |
+| CF-20 | Sightlines 0.5-3 km need a far-terrain layer beyond fog 380 m | 5 Art/tech |
+| CF-21 | Rule 22 vs arches/cliff dwellings/hull; rule 21 makes every roofed structure an interior; routes to butte/stack/Sky Bridge tops | 3 World |
+| CF-22 | Keeper-free approaches only before lairs reads the lair (P1) | 3 World |
+| CF-23 | Giant tells: mist pounce + burrow-burst break T15 r27; 6-7 m guard moves walkable-out (CF-10); pale giants in fog regions | 4 Player |
+| CF-24 | First 10 min: sentry/jackal fights are luck; three equal beacons ~1 km is the even layout T2 F1 flags; first interiors likely empty | 6 Slice / 7 Playtest |
+| CF-25 | "~150 places" underived (lists give ~85); slice reward rate ~2x world; 8.1 km D4 spine for one find; ~30 townsfolk vs T10 scope | 3 World / 6 Slice |
+| CF-26 | Day vs night enemy mix (54/31/15 by day, 70/20/10 only at night) | 4 Player |

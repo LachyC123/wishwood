@@ -25,3 +25,5 @@ date,agent,task,event,points,note
 2026-12-05,designer,#15,core loop v2 approved at Gate 2,3,T15
 2026-12-05,critic,#17,flaw: touch stick deflects on touch-down (M-1),2,confirmed by Director
 2026-12-05,critic,#17,flaw: touchscreen laptops get no mouse-look (M-2),2,confirmed by Director
+2026-12-05,critic,#17w,flaw: way-up dust plume is a marker (M-1 world),2,confirmed by Director
+2026-12-05,critic,#17w,flaw: generator tests 24/25 false-fail 10-45% (M-2 world),2,confirmed by Director
