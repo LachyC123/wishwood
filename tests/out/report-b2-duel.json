@@ -1,0 +1,524 @@
+{
+  "test": "B2 duel (?scene=duel)",
+  "when": "2026-12-05T12:35:23.256Z",
+  "playwrightChromium": "158.0.8127.88",
+  "note": "Headless Chromium renders WebGL in software (SwiftShader). FPS here is measured-in-headless and NOT representative of real devices.",
+  "runs": [
+    {
+      "name": "duel desktop-1280x720",
+      "checks": {
+        "defaultSceneIsDuel": true,
+        "touchUiHidden": true,
+        "pointerLockOnClick": true,
+        "mouseClickSpikesIgnored": true,
+        "mouseLookTurns": true,
+        "mouseLmbStrikesHit": true,
+        "mouseRmbGuardBlocks": true,
+        "guardEndsOnPointerUnlock": true,
+        "useTargetAtCampFire": true,
+        "useRestsAtCamp": true,
+        "softLockOnGiant": true,
+        "strikesReducePlates": true,
+        "hitStopFreezesFrames": true,
+        "heavyDeals18": true,
+        "guardBlocksShed": true,
+        "shedTellInEyeBand": true,
+        "unguardedShedHits40": true,
+        "guardReducesDamage": true,
+        "guardingDodgeMoveBreaks": true,
+        "dodgeIframesAvoidSlam": true,
+        "slamTellInEyeBand": true,
+        "slamSoundLeadAtLeast05s": true,
+        "slamWithoutDodgeHits40": true,
+        "dodgeAvoidsRoll": true,
+        "rollTellInEyeBand": true,
+        "sipHeals50": true,
+        "packPauses": true,
+        "noNumbersOnHud": true,
+        "deathSavedImmediately": true,
+        "respawnAtCampCracked": true,
+        "giantResetOnDeath": true,
+        "crackPersistsOverReload": true,
+        "reloadAfterLethalHitIsDeath": true,
+        "livingRetryResetsGiant": true,
+        "yieldAtZero": true,
+        "yieldStopsAttacking": true,
+        "yieldPersists": true,
+        "zeroConsoleErrors": true
+      },
+      "mouseLook": {
+        "realMouseYawDelta": 0,
+        "syntheticMovementX100YawDelta": -0.22,
+        "expected": -0.22
+      },
+      "fpsPointerLocked": {
+        "frames": 6,
+        "seconds": 3.679,
+        "fps": 1.6,
+        "worstFrameMs": 966.6
+      },
+      "mouseUnderLock": {
+        "strikes": 1,
+        "heavies": 2,
+        "giantHpDrop": 28,
+        "shed": {
+          "result": "guarded",
+          "health": 100
+        }
+      },
+      "guardOnUnlock": {
+        "guardHeldBefore": true,
+        "guardEndAfterUnlock": 1
+      },
+      "fpsUnlocked": {
+        "frames": 83,
+        "seconds": 3.002,
+        "fps": 27.7,
+        "worstFrameMs": 66.7
+      },
+      "trace": [
+        "before shot camp: fps 25.2 t 1.2",
+        "after shot camp: fps 25.2 t 1.5",
+        "after camp: fps 46.0 t 4.6",
+        "before strikes: fps 22.3 t 5.1",
+        "before shot flaked: fps 28.0 t 17.7",
+        "after shot flaked: fps 28.0 t 18.0",
+        "before shot shed-tell-guarding: fps 24.0 t 19.7",
+        "after shot shed-tell-guarding: fps 24.0 t 20.0",
+        "before shot slam-impact: fps 21.8 t 26.4",
+        "after shot slam-impact: fps 21.8 t 26.6",
+        "before shot slam-tell: fps 21.3 t 27.8",
+        "after shot slam-tell: fps 21.3 t 28.2",
+        "before shot roll-tell: fps 25.2 t 29.4",
+        "after shot roll-tell: fps 25.2 t 29.7",
+        "before shot death-fade: fps 25.5 t 36.5",
+        "after shot death-fade: fps 25.5 t 36.8",
+        "before shot respawn-camp: fps 28.1 t 39.2",
+        "after shot respawn-camp: fps 28.1 t 39.4",
+        "before shot yield: fps 27.1 t 6.3",
+        "after shot yield: fps 27.1 t 6.6",
+        "before shot live: fps 26.2 t 9.3",
+        "after shot live: fps 26.2 t 9.6"
+      ],
+      "camp": {
+        "useTarget": "camp",
+        "afterRest": {
+          "kneelStarted": true,
+          "health": 100,
+          "sips": 3,
+          "sipCap": 3,
+          "log": [
+            {
+              "t": 4.549799999999998,
+              "ev": "camp",
+              "mended": false
+            }
+          ]
+        }
+      },
+      "strike": {
+        "lockBefore": "chest",
+        "distToSurface": 2.2,
+        "after10": {
+          "hp": 300,
+          "flaked": 5,
+          "hits": 10,
+          "whiffs": 0,
+          "stamina": 100
+        },
+        "hitstop": {
+          "frozenFrames": 16,
+          "maxHitstopS": 0.04,
+          "framesSampled": 294
+        },
+        "afterHeavy": {
+          "hp": 282,
+          "flaked": 5
+        }
+      },
+      "guard": {
+        "shedGuarded": {
+          "result": "guarded",
+          "health": 100,
+          "stamina": 80
+        },
+        "shedTell": {
+          "n": 10,
+          "part": "flank plate",
+          "yMin": 1.7,
+          "yMax": 1.7,
+          "angMaxDeg": 21.62,
+          "dist": 3.94
+        },
+        "shedUnguarded": {
+          "result": "hit",
+          "health": 60
+        },
+        "slamGuarded": {
+          "result": "guardbreak",
+          "health": 60
+        }
+      },
+      "dodge": {
+        "slamIframes": {
+          "result": "iframe",
+          "health": 100,
+          "firedAtTti": 0.083,
+          "dodges": 1
+        },
+        "slamTell": {
+          "n": 9,
+          "part": "claws",
+          "yMin": 1.189,
+          "yMax": 1.88,
+          "angMaxDeg": 9.37,
+          "dist": 2.49
+        },
+        "slamSoundLeadS": 1.25,
+        "slamNoDodge": {
+          "result": "hit",
+          "health": 60
+        },
+        "roll": {
+          "result": "miss",
+          "health": 100,
+          "firedAtTti": 0.435,
+          "tell": {
+            "n": 4,
+            "part": "ball",
+            "yMin": 2,
+            "yMax": 2,
+            "angMaxDeg": 0.05,
+            "dist": 7
+          },
+          "soundLeadS": 2.417
+        }
+      },
+      "sip": {
+        "midDrink": {
+          "health": 56.7,
+          "drinking": true
+        },
+        "after": {
+          "health": 90,
+          "sips": 2
+        }
+      },
+      "death": {
+        "savedAtDeath": {
+          "dead": true,
+          "health": 0,
+          "crack": 1,
+          "reason": "death"
+        },
+        "sinceDeathS": null,
+        "after": {
+          "x": -38.4,
+          "health": 100,
+          "sips": 2,
+          "sipCap": 2,
+          "crack": 1,
+          "giant": "sleep",
+          "giantHp": 400
+        },
+        "afterReload": {
+          "loadedAs": "camp",
+          "sips": 2,
+          "sipCap": 2,
+          "crack": 1
+        },
+        "reloadDuringDeath": {
+          "loadedAs": "death",
+          "x": -38.4,
+          "crack": 1,
+          "sips": 2,
+          "deaths": 1
+        }
+      },
+      "retry": {
+        "giant": "sleep",
+        "hp": 400,
+        "playerX": -21.95,
+        "inLair": false
+      },
+      "yield": {
+        "state": "yield",
+        "hp": 0,
+        "flaked": 20,
+        "stateAfter4s": "yield",
+        "eventsAfter": 0,
+        "playerHealth": [
+          100,
+          100
+        ],
+        "crack": 0
+      },
+      "fpsLiveFight": {
+        "frames": 159,
+        "seconds": 6.014,
+        "fps": 26.4,
+        "worstFrameMs": 66.7,
+        "drawCalls": 21,
+        "triangles": 2170,
+        "render": "480x270 -> 1280x720 @dpr 1",
+        "giantEvents": [
+          "roll:hit",
+          "roll:hit"
+        ]
+      },
+      "consoleErrors": [],
+      "consoleWarnings": [
+        "[.WebGL-0x2fbc00372a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x2fbc00372a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+      ]
+    },
+    {
+      "name": "duel iPhone 13 landscape",
+      "viewport": {
+        "width": 750,
+        "height": 342
+      },
+      "checks": {
+        "touchUiHiddenBeforeFirstTouch": true,
+        "touchUiAfterFirstTouch": true,
+        "useButtonAlwaysVisible": true,
+        "useHighlightsOnlyOnVisibleTarget": true,
+        "useTargetAtCampFire": true,
+        "useRestsAtCamp": true,
+        "softLockOnGiant": true,
+        "strikesReducePlates": true,
+        "hitStopFreezesFrames": true,
+        "heavyDeals18": true,
+        "guardBlocksShed": true,
+        "shedTellInEyeBand": true,
+        "unguardedShedHits40": true,
+        "guardReducesDamage": true,
+        "guardingDodgeMoveBreaks": true,
+        "dodgeIframesAvoidSlam": true,
+        "slamTellInEyeBand": true,
+        "slamSoundLeadAtLeast05s": true,
+        "slamWithoutDodgeHits40": true,
+        "dodgeAvoidsRoll": true,
+        "rollTellInEyeBand": true,
+        "sipHeals50": true,
+        "packPauses": true,
+        "noNumbersOnHud": true,
+        "deathSavedImmediately": true,
+        "respawnAtCampCracked": true,
+        "giantResetOnDeath": true,
+        "crackPersistsOverReload": true,
+        "reloadAfterLethalHitIsDeath": true,
+        "livingRetryResetsGiant": true,
+        "yieldAtZero": true,
+        "yieldStopsAttacking": true,
+        "yieldPersists": true,
+        "noTouchButtonStuckDown": true,
+        "zeroConsoleErrors": true
+      },
+      "useButton": {
+        "awayFromFire": {
+          "cls": "tbtn",
+          "vis": "block"
+        },
+        "atFire": "tbtn ready"
+      },
+      "trace": [
+        "before shot camp: fps 26.0 t 2.6",
+        "after shot camp: fps 27.1 t 3.0",
+        "after camp: fps 46.0 t 6.2",
+        "before strikes: fps 31.0 t 6.6",
+        "before shot flaked: fps 25.2 t 20.7",
+        "after shot flaked: fps 23.2 t 21.1",
+        "before shot shed-tell-guarding: fps 25.2 t 22.8",
+        "after shot shed-tell-guarding: fps 24.4 t 23.2",
+        "before shot slam-impact: fps 23.2 t 29.9",
+        "after shot slam-impact: fps 23.2 t 30.3",
+        "before shot slam-tell: fps 29.0 t 31.6",
+        "after shot slam-tell: fps 29.0 t 32.0",
+        "before shot roll-tell: fps 33.8 t 33.2",
+        "after shot roll-tell: fps 33.8 t 33.5",
+        "before shot death-fade: fps 24.4 t 40.7",
+        "after shot death-fade: fps 30.0 t 41.1",
+        "before shot respawn-camp: fps 28.1 t 43.4",
+        "after shot respawn-camp: fps 28.1 t 43.8",
+        "before shot yield: fps 25.5 t 6.8",
+        "after shot yield: fps 25.5 t 7.3",
+        "before shot live: fps 26.0 t 9.4",
+        "after shot live: fps 22.5 t 10.0"
+      ],
+      "camp": {
+        "useTarget": "camp",
+        "afterRest": {
+          "kneelStarted": true,
+          "health": 100,
+          "sips": 3,
+          "sipCap": 3,
+          "log": [
+            {
+              "t": 6.133100000000005,
+              "ev": "camp",
+              "mended": false
+            }
+          ]
+        }
+      },
+      "strike": {
+        "lockBefore": "chest",
+        "distToSurface": 2.2,
+        "after10": {
+          "hp": 300,
+          "flaked": 5,
+          "hits": 10,
+          "whiffs": 0,
+          "stamina": 100
+        },
+        "hitstop": {
+          "frozenFrames": 19,
+          "maxHitstopS": 0.04,
+          "framesSampled": 342
+        },
+        "afterHeavy": {
+          "hp": 282,
+          "flaked": 5
+        }
+      },
+      "guard": {
+        "shedGuarded": {
+          "result": "guarded",
+          "health": 100,
+          "stamina": 80
+        },
+        "shedTell": {
+          "n": 7,
+          "part": "flank plate",
+          "yMin": 1.7,
+          "yMax": 1.7,
+          "angMaxDeg": 21.15,
+          "dist": 3.9
+        },
+        "shedUnguarded": {
+          "result": "hit",
+          "health": 60
+        },
+        "slamGuarded": {
+          "result": "guardbreak",
+          "health": 60
+        }
+      },
+      "dodge": {
+        "slamIframes": {
+          "result": "iframe",
+          "health": 100,
+          "firedAtTti": 0.15,
+          "dodges": 1
+        },
+        "slamTell": {
+          "n": 9,
+          "part": "claws",
+          "yMin": 1.168,
+          "yMax": 1.868,
+          "angMaxDeg": 9.83,
+          "dist": 2.49
+        },
+        "slamSoundLeadS": 1.233,
+        "slamNoDodge": {
+          "result": "hit",
+          "health": 60
+        },
+        "roll": {
+          "result": "iframe",
+          "health": 100,
+          "firedAtTti": 0.418,
+          "tell": {
+            "n": 4,
+            "part": "ball",
+            "yMin": 2,
+            "yMax": 2,
+            "angMaxDeg": 0.04,
+            "dist": 7
+          },
+          "soundLeadS": 2.433
+        }
+      },
+      "sip": {
+        "midDrink": {
+          "health": 62.5,
+          "drinking": true
+        },
+        "after": {
+          "health": 90.00000000000004,
+          "sips": 2
+        }
+      },
+      "death": {
+        "savedAtDeath": {
+          "dead": true,
+          "health": 0,
+          "crack": 1,
+          "reason": "death"
+        },
+        "sinceDeathS": null,
+        "after": {
+          "x": -38.4,
+          "health": 100,
+          "sips": 2,
+          "sipCap": 2,
+          "crack": 1,
+          "giant": "sleep",
+          "giantHp": 400
+        },
+        "afterReload": {
+          "loadedAs": "camp",
+          "sips": 2,
+          "sipCap": 2,
+          "crack": 1
+        },
+        "reloadDuringDeath": {
+          "loadedAs": "death",
+          "x": -38.4,
+          "crack": 1,
+          "sips": 2,
+          "deaths": 1
+        }
+      },
+      "retry": {
+        "giant": "sleep",
+        "hp": 400,
+        "playerX": -21.88,
+        "inLair": false
+      },
+      "yield": {
+        "state": "yield",
+        "hp": 0,
+        "flaked": 20,
+        "stateAfter4s": "yield",
+        "eventsAfter": 0,
+        "playerHealth": [
+          100,
+          100
+        ],
+        "crack": 0
+      },
+      "fpsLiveFight": {
+        "frames": 170,
+        "seconds": 6.014,
+        "fps": 28.3,
+        "worstFrameMs": 66.7,
+        "drawCalls": 23,
+        "triangles": 2194,
+        "render": "480x218 -> 1500x684 @dpr 2",
+        "giantEvents": [
+          "roll:hit",
+          "roll:hit"
+        ]
+      },
+      "stuckButtons": [],
+      "consoleErrors": [],
+      "consoleWarnings": []
+    }
+  ],
+  "checksTotal": 73,
+  "checksPassed": 73,
+  "failedChecks": [],
+  "pass": true
+}
