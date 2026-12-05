@@ -83,7 +83,14 @@ finding them and the weapons and items you uncover along the way.
 20. **"No refill on a lair retry" stands**, after the Critic's death-spiral warning. A bad fight can mean a long
     walk back up to camp (D-007).
 
+## Owner decisions, round 6 (2026-12-05, decision D-008)
+21. **Gate 2 approved; the "way up" is kept.** On first reaching a lair, a climb of at most 2 min opens
+    from it to the surface and later becomes the giant's way out.
+22. **Autonomous mode.** The owner delegates all further decisions to the Director and asks the studio
+    to keep going until the game is done (see CLAUDE.md, AUTONOMOUS MODE).
+
 ## Status
-- Stage: **2 · Core loop & systems** (in progress)
+- Stage: **3 · World design** (in progress) + **5 · Tech spike** (in parallel)
+- Gate 2: **passed** (bible/02-core-loop.md)
 - Gate 1: **passed** (bible/01-pillars.md)
 - Gate 0: **passed**

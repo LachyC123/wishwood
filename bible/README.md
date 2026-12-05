@@ -6,8 +6,10 @@ The single source of truth for the game. Only the Director writes here, and only
 |---|---|---|
 | 00-vision.md | 0 · Idea | APPROVED |
 | 01-pillars.md | 1 · Concept & pillars | APPROVED |
-| 02-core-loop.md | 2 · Core loop & systems | in progress |
-| 03-world.md | 3 · World design | not started |
+| 02-core-loop.md | 2 · Core loop & systems | APPROVED |
+| 03-world.md | 3 · World design | in progress |
 | 04-player.md | 4 · Player design | not started |
-| 05-art-and-tech.md | 5 · Art direction & tech spike | not started |
+| 05-art-and-tech.md | 5 · Art direction & tech spike | in progress (tech spike) |
 | 06-slice.md | 6 · Vertical slice | not started |
+
+Decisions after D-008 are made by the Director under AUTONOMOUS MODE (see CLAUDE.md).

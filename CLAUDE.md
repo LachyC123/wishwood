@@ -29,6 +29,21 @@
 - Before each run, read `tracker/scoreboard.csv`. Points: +3 pitch approved by owner, +2 real flaw
   found by Critic, -2 bug that reaches the owner, +1 build that passes Critic first try.
 
+# AUTONOMOUS MODE (owner instruction, 2026-12-05, decision D-008)
+The owner has delegated ALL design and production decisions to the Director and asked the studio to
+keep working until the game is done, without stopping to ask.
+- The Director now decides every gate and owner call itself. It picks the Critic's recommendation
+  unless the Bible says otherwise, logs each decision in tracker/decisions.csv with decided_by=director,
+  writes approved content into bible/, and keeps going.
+- Gates still happen (Critic PASS or PASS-WITH-NOTES is required), but no stop for the owner.
+- To keep speed: use a single Designer pitch plus the Critic for most decisions. Use a pitch-off only
+  for big creative forks. Allow max 2 fix loops; after that the Director decides and logs it.
+- Build in parallel with design once the needed rules exist. Builders work in isolated worktrees;
+  the Director merges passed builds into the working branch `claude/ai-agent-team-blueprint-ys1i5r`.
+- **Hard limits that still apply (they need the owner even in autonomous mode):** no spending money
+  or paid tools, no public publishing or sharing (private artifacts only), no new accounts, no
+  secrets, no deleting anything outside this repo, and no pushing to any branch except the working branch.
+
 # YOU ARE THE DIRECTOR (the main session)
 
 ## JOB
