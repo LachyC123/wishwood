@@ -46,6 +46,18 @@ finding them and the weapons and items you uncover along the way.
 5. **World scale:** a hybrid. Hand-designed landmarks, interiors and boss lairs on a large generated
    landscape. The exact approach is decided at Stage 1 after Scout evidence and a pitch-off.
 
+## Owner decisions, round 2 (2026-12-05, decision D-001)
+6. **Premise:** simple and wholesome. It must have nothing to do with the repo name. "Wishes"
+   is rejected as the premise.
+7. **Map screen:** none.
+8. **Bosses:** fixed stats. They never scale to the player. Found gear is what makes them easier.
+9. **No reward-tied hints.** Only large things guide the player: landmarks, whole-region weather and
+   terrain. Nothing in the world points at a specific secret or reward (no glow, crack or draught
+   that exists only to mark one). This tightens non-negotiable 3.
+10. **Target hardware: computers and phones.** Desktop and laptop browsers with keyboard and mouse,
+    plus phones with touch controls, from the start. Touch controls and the phone performance
+    budget are design and tech constraints from Stage 1 onward.
+
 ## Status
 - Stage: **1 · Concept & pillars** (in progress)
 - Gate 0: **passed**

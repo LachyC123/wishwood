@@ -1,2 +1,3 @@
 date,decision_id,stage,decision,options,chosen,accepted_as_is,brief_link
 2026-12-05,D-000,0-idea,Approve game vision + 5 owner decisions,suggested answers 1-5,all suggestions approved,yes,bible/00-vision.md
+2026-12-05,D-001,1-concept,Concept direction + 5 owner calls,merge A+B / A / B; calls 1-5,premise redo (simple + wholesome; not repo name); no map; fixed bosses; calls 2+5 being clarified,no,tracker/briefs/D-001.md
