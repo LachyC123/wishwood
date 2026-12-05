@@ -20,3 +20,5 @@ date,agent,task,event,points,note
 2026-12-05,critic,#12,flaw: B depth-band rule broken by own example,2,confirmed by Director
 2026-12-05,critic,#12,flaw: B camp/heal have no phone control,2,confirmed by Director
 2026-12-05,designer,#11,pitch B chosen as base of core loop merge,3,"Carry It Home"
+2026-12-05,critic,#14,flaw: death = free trip to camp (M-1),2,confirmed by Director
+2026-12-05,critic,#14,flaw: lair retry refills below sky line vs OD16/OD18 (M-2),2,confirmed by Director
