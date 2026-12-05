@@ -49,7 +49,7 @@ export class PixelRenderer {
     this.renderer.setPixelRatio(dpr);
     this.renderer.setSize(w, h, false);
     this.lowW = CONFIG.RENDER_WIDTH;
-    this.lowH = Math.max(1, Math.round(CONFIG.RENDER_WIDTH * h / w));
+    this.lowH = Math.max(1, Math.floor(CONFIG.RENDER_WIDTH * h / w)); // floor = matches three.js canvas sizing
     this.target.setSize(this.lowW, this.lowH);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
