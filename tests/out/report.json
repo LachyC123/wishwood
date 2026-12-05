@@ -1,0 +1,531 @@
+{
+  "test": "B1 engine skeleton",
+  "when": "2026-12-05T11:45:00.329Z",
+  "playwrightChromium": "158.0.8127.88",
+  "note": "Headless Chromium renders WebGL in software (SwiftShader). FPS here is measured-in-headless and NOT representative of real devices.",
+  "runs": [
+    {
+      "name": "desktop-1280x720",
+      "checks": {
+        "touchUiHidden": true,
+        "debugOverlayToggles": true,
+        "walkedForward": true,
+        "onGround": true,
+        "dodgeDash": true,
+        "placeholderActionsLog": true,
+        "dayNightCycle": true,
+        "floatingOriginShift": true,
+        "chunksStreamAfterShift": true,
+        "onGroundAfterShift": true,
+        "zeroConsoleErrors": true
+      },
+      "gl": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "debugOverlayText": "FPS      31.0  (32.3 ms)\ndraws    21\ntris     37610\nchunks   44  (queue 0)\npos      0.0, 4.4, 0.0\norigin   0, 0  (shifts 0)\ntime     07:59\nrender   480x270 -> 1280x720 @1x",
+      "fpsWhileWalking": {
+        "frames": 161,
+        "seconds": 5.028,
+        "fps": 32,
+        "worstFrameMs": 599.9
+      },
+      "afterWalk": {
+        "drawCalls": 18,
+        "triangles": 31466,
+        "chunks": 44,
+        "chunkQueue": 0,
+        "chunkBuilds": 44,
+        "chunkUnloads": 0,
+        "maxChunkBuildMs": 3.7,
+        "pos": {
+          "x": 20.46,
+          "y": -10.45,
+          "z": -37.96
+        },
+        "feetMinusGround": 0,
+        "grounded": true,
+        "distanceWalked": 43.12,
+        "origin": {
+          "x": 0,
+          "z": 0
+        },
+        "originShifts": 0,
+        "clock": "08:29",
+        "render": "480x270 -> 1280x720 @dpr 1",
+        "landmarkDistance": 1263.4,
+        "gameFpsCounter": 36.8
+      },
+      "dodge": {
+        "dodges": 1,
+        "dashMetres": 5
+      },
+      "afterTeleport": {
+        "drawCalls": 17,
+        "triangles": 31250,
+        "chunks": 41,
+        "chunkQueue": 0,
+        "chunkBuilds": 85,
+        "chunkUnloads": 44,
+        "maxChunkBuildMs": 3.7,
+        "pos": {
+          "x": 2304.34,
+          "y": -4.6,
+          "z": 31.95
+        },
+        "feetMinusGround": 0,
+        "grounded": true,
+        "distanceWalked": 57.27,
+        "origin": {
+          "x": 2304,
+          "z": 0
+        },
+        "originShifts": 1,
+        "clock": "08:10",
+        "render": "480x270 -> 1280x720 @dpr 1",
+        "landmarkDistance": 2057.7,
+        "gameFpsCounter": 37.5,
+        "cameraScenePos": {
+          "x": 0.34,
+          "z": 31.95
+        }
+      },
+      "consoleErrors": [],
+      "consoleWarnings": [
+        "[.WebGL-0x192c003c3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x192c003c3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x192c003c3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x192c003c3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+      ],
+      "worldLog": [
+        "[world] floating origin shifted to 2304, 0"
+      ]
+    },
+    {
+      "name": "iPhone 13 landscape",
+      "viewport": {
+        "width": 750,
+        "height": 342
+      },
+      "deviceScaleFactor": 3,
+      "checks": {
+        "touchUiShown": true,
+        "rotateOverlayHiddenInLandscape": true,
+        "buttonsAtLeast48": true,
+        "buttonSizesMatchT15": true,
+        "buttonsInsideSafeArea24": true,
+        "sipAtLeast56FromDodgeGuardUse": true,
+        "dragToLook": true,
+        "stickWalkedForward": true,
+        "onGround": true,
+        "touchDodgeDash": true,
+        "buttonTouchNeverLooks": true,
+        "placeholderButtonsLog": true,
+        "flashOnPress": true,
+        "zeroConsoleErrors": true
+      },
+      "safeAreaEmulation": {
+        "supported": true,
+        "insets": {
+          "top": 0,
+          "left": 47,
+          "right": 47,
+          "bottom": 21
+        }
+      },
+      "gl": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "layout": {
+        "safe": {
+          "l": 47,
+          "r": 47,
+          "t": 0,
+          "b": 21
+        },
+        "vw": 750,
+        "vh": 342,
+        "buttons": {
+          "strike": {
+            "w": 64,
+            "h": 64,
+            "cx": 647,
+            "cy": 265,
+            "marginRight": 24,
+            "marginBottom": 24,
+            "marginTop": 233,
+            "marginLeft": 568
+          },
+          "guard": {
+            "w": 56,
+            "h": 56,
+            "cx": 647,
+            "cy": 189,
+            "marginRight": 28,
+            "marginBottom": 104,
+            "marginTop": 161,
+            "marginLeft": 572
+          },
+          "dodge": {
+            "w": 56,
+            "h": 56,
+            "cx": 571,
+            "cy": 265,
+            "marginRight": 104,
+            "marginBottom": 28,
+            "marginTop": 237,
+            "marginLeft": 496
+          },
+          "use": {
+            "w": 48,
+            "h": 48,
+            "cx": 647,
+            "cy": 121,
+            "marginRight": 32,
+            "marginBottom": 176,
+            "marginTop": 97,
+            "marginLeft": 576
+          },
+          "sip": {
+            "w": 48,
+            "h": 48,
+            "cx": 533,
+            "cy": 151,
+            "marginRight": 146,
+            "marginBottom": 146,
+            "marginTop": 127,
+            "marginLeft": 462
+          },
+          "pack": {
+            "w": 48,
+            "h": 48,
+            "cx": 655,
+            "cy": 48,
+            "marginRight": 24,
+            "marginBottom": 249,
+            "marginTop": 24,
+            "marginLeft": 584
+          }
+        }
+      },
+      "sipEdgeGaps": {
+        "dodge": 68.2,
+        "guard": 68.2,
+        "use": 69.9
+      },
+      "lookDragYawChange": -0.22,
+      "fpsWhileWalking": {
+        "frames": 177,
+        "seconds": 5.016,
+        "fps": 35.3,
+        "worstFrameMs": 50.1
+      },
+      "afterWalk": {
+        "drawCalls": 21,
+        "triangles": 37610,
+        "chunks": 44,
+        "chunkQueue": 0,
+        "chunkBuilds": 44,
+        "chunkUnloads": 0,
+        "maxChunkBuildMs": 4.6,
+        "pos": {
+          "x": 35.15,
+          "y": -13.73,
+          "z": -41.21
+        },
+        "feetMinusGround": 0,
+        "grounded": true,
+        "distanceWalked": 54.2,
+        "origin": {
+          "x": 0,
+          "z": 0
+        },
+        "originShifts": 0,
+        "clock": "08:32",
+        "render": "480x218 -> 1500x684 @dpr 2",
+        "landmarkDistance": 1253.6,
+        "gameFpsCounter": 34.8
+      },
+      "dodge": {
+        "dodges": 1,
+        "metresIn600ms": 7.32
+      },
+      "actionCounts": {
+        "dodge": 1,
+        "heavy": 1,
+        "strike": 1,
+        "guard-start": 1,
+        "guard-end": 1,
+        "use": 1,
+        "sip": 1,
+        "pack": 1
+      },
+      "consoleErrors": [],
+      "consoleWarnings": []
+    },
+    {
+      "name": "Pixel 7 landscape",
+      "viewport": {
+        "width": 863,
+        "height": 360
+      },
+      "deviceScaleFactor": 2.625,
+      "checks": {
+        "touchUiShown": true,
+        "rotateOverlayHiddenInLandscape": true,
+        "buttonsAtLeast48": true,
+        "buttonSizesMatchT15": true,
+        "buttonsInsideSafeArea24": true,
+        "sipAtLeast56FromDodgeGuardUse": true,
+        "dragToLook": true,
+        "stickWalkedForward": true,
+        "onGround": true,
+        "touchDodgeDash": true,
+        "buttonTouchNeverLooks": true,
+        "placeholderButtonsLog": true,
+        "flashOnPress": true,
+        "zeroConsoleErrors": true
+      },
+      "safeAreaEmulation": {
+        "supported": true,
+        "insets": {
+          "top": 0,
+          "left": 47,
+          "right": 47,
+          "bottom": 21
+        }
+      },
+      "gl": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "layout": {
+        "safe": {
+          "l": 47,
+          "r": 47,
+          "t": 0,
+          "b": 21
+        },
+        "vw": 863,
+        "vh": 360,
+        "buttons": {
+          "strike": {
+            "w": 64,
+            "h": 64,
+            "cx": 760,
+            "cy": 283,
+            "marginRight": 24,
+            "marginBottom": 24,
+            "marginTop": 251,
+            "marginLeft": 681
+          },
+          "guard": {
+            "w": 56,
+            "h": 56,
+            "cx": 760,
+            "cy": 207,
+            "marginRight": 28,
+            "marginBottom": 104,
+            "marginTop": 179,
+            "marginLeft": 685
+          },
+          "dodge": {
+            "w": 56,
+            "h": 56,
+            "cx": 684,
+            "cy": 283,
+            "marginRight": 104,
+            "marginBottom": 28,
+            "marginTop": 255,
+            "marginLeft": 609
+          },
+          "use": {
+            "w": 48,
+            "h": 48,
+            "cx": 760,
+            "cy": 139,
+            "marginRight": 32,
+            "marginBottom": 176,
+            "marginTop": 115,
+            "marginLeft": 689
+          },
+          "sip": {
+            "w": 48,
+            "h": 48,
+            "cx": 646,
+            "cy": 169,
+            "marginRight": 146,
+            "marginBottom": 146,
+            "marginTop": 145,
+            "marginLeft": 575
+          },
+          "pack": {
+            "w": 48,
+            "h": 48,
+            "cx": 768,
+            "cy": 48,
+            "marginRight": 24,
+            "marginBottom": 267,
+            "marginTop": 24,
+            "marginLeft": 697
+          }
+        }
+      },
+      "sipEdgeGaps": {
+        "dodge": 68.2,
+        "guard": 68.2,
+        "use": 69.9
+      },
+      "lookDragYawChange": -0.22,
+      "fpsWhileWalking": {
+        "frames": 163,
+        "seconds": 5.014,
+        "fps": 32.5,
+        "worstFrameMs": 50.1
+      },
+      "afterWalk": {
+        "drawCalls": 21,
+        "triangles": 37610,
+        "chunks": 44,
+        "chunkQueue": 0,
+        "chunkBuilds": 44,
+        "chunkUnloads": 0,
+        "maxChunkBuildMs": 3.8,
+        "pos": {
+          "x": 35.45,
+          "y": -13.66,
+          "z": -41.63
+        },
+        "feetMinusGround": 0,
+        "grounded": true,
+        "distanceWalked": 54.72,
+        "origin": {
+          "x": 0,
+          "z": 0
+        },
+        "originShifts": 0,
+        "clock": "08:33",
+        "render": "480x200 -> 1726x720 @dpr 2",
+        "landmarkDistance": 1253.1,
+        "gameFpsCounter": 27.1
+      },
+      "dodge": {
+        "dodges": 1,
+        "metresIn600ms": 7.47
+      },
+      "actionCounts": {
+        "dodge": 1,
+        "heavy": 1,
+        "strike": 1,
+        "guard-start": 1,
+        "guard-end": 1,
+        "use": 1,
+        "sip": 1,
+        "pack": 1
+      },
+      "consoleErrors": [],
+      "consoleWarnings": []
+    },
+    {
+      "name": "iPhone 13 (portrait)",
+      "checks": {
+        "rotateOverlayShown": true,
+        "inputDisabledInPortrait": true,
+        "buttonsHiddenInPortrait": true,
+        "rotateToLandscapeRecovers": true,
+        "zeroConsoleErrors": true
+      },
+      "afterRotate": {
+        "render": "480x221 -> 1688x780 @dpr 2"
+      },
+      "consoleErrors": []
+    },
+    {
+      "name": "desktop-1280x720 ?upscale=1",
+      "checks": {
+        "cssPixelatedApplied": true,
+        "walkedForward": true,
+        "zeroConsoleErrors": true
+      },
+      "fpsWhileWalking": {
+        "frames": 301,
+        "seconds": 5.015,
+        "fps": 60,
+        "worstFrameMs": 33.4
+      },
+      "afterWalk": {
+        "drawCalls": 18,
+        "triangles": 31466,
+        "chunks": 44,
+        "chunkQueue": 0,
+        "chunkBuilds": 44,
+        "chunkUnloads": 0,
+        "maxChunkBuildMs": 5.5,
+        "pos": {
+          "x": 21.43,
+          "y": -10.25,
+          "z": -39.74
+        },
+        "feetMinusGround": 0,
+        "grounded": true,
+        "distanceWalked": 45.15,
+        "origin": {
+          "x": 0,
+          "z": 0
+        },
+        "originShifts": 0,
+        "clock": "08:27",
+        "render": "480x270 -> 480x270 @dpr 0.375",
+        "landmarkDistance": 1261.3,
+        "gameFpsCounter": 60
+      },
+      "cssImageRendering": "pixelated",
+      "consoleErrors": []
+    },
+    {
+      "name": "iPhone 13 landscape ?upscale=1",
+      "checks": {
+        "cssPixelatedApplied": true,
+        "walkedForward": true,
+        "zeroConsoleErrors": true
+      },
+      "fpsWhileWalking": {
+        "frames": 300,
+        "seconds": 5.004,
+        "fps": 59.9,
+        "worstFrameMs": 33.3
+      },
+      "afterWalk": {
+        "drawCalls": 19,
+        "triangles": 33514,
+        "chunks": 44,
+        "chunkQueue": 0,
+        "chunkBuilds": 44,
+        "chunkUnloads": 0,
+        "maxChunkBuildMs": 3.6,
+        "pos": {
+          "x": 21.43,
+          "y": -10.25,
+          "z": -39.74
+        },
+        "feetMinusGround": 0,
+        "grounded": true,
+        "distanceWalked": 45.15,
+        "origin": {
+          "x": 0,
+          "z": 0
+        },
+        "originShifts": 0,
+        "clock": "08:27",
+        "render": "480x218 -> 480x218 @dpr 0.64",
+        "landmarkDistance": 1261.3,
+        "gameFpsCounter": 60
+      },
+      "cssImageRendering": "pixelated",
+      "consoleErrors": []
+    }
+  ],
+  "failedChecks": [],
+  "pass": true
+}
