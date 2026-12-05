@@ -58,6 +58,11 @@ finding them and the weapons and items you uncover along the way.
     plus phones with touch controls, from the start. Touch controls and the phone performance
     budget are design and tech constraints from Stage 1 onward.
 
+## Owner decisions, round 3 (2026-12-05, decision D-002)
+11. **Premise: Pitch B, "Past the Last Hill" (adventurer)** is chosen over Pitch A (caretaker).
+    Details are pending the Critic's fix pass and Gate 1 (pitches/T5-B.md is not canon yet).
+12. **Phones: landscape only.** Portrait is not supported.
+
 ## Status
 - Stage: **1 · Concept & pillars** (in progress)
 - Gate 0: **passed**

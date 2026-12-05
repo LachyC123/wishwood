@@ -5,3 +5,4 @@ date,agent,task,event,points,note
 2026-12-05,critic,#4,flaw: B missing day/night (owner decision 1),2,confirmed by Director
 2026-12-05,critic,#4,flaw: B scope M understated,2,confirmed by Director
 2026-12-05,critic,#4,flaw: B shippable-at-any-region-count contradicts NN4,2,confirmed by Director
+2026-12-05,designer,#5,pitch B chosen by owner,3,premise "Past the Last Hill"
