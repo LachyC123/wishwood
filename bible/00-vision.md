@@ -78,6 +78,11 @@ finding them and the weapons and items you uncover along the way.
 
 18. **No sip refill on a lair retry.** You retry with the sips you carried in. To refill, walk back up to camp (D-006).
 
+19. **No reveals, even by accident.** Nothing may give away a hidden entrance by chance. Beasts never go
+    through doorways; when they flee they run out of sight and despawn (D-007).
+20. **"No refill on a lair retry" stands**, after the Critic's death-spiral warning. A bad fight can mean a long
+    walk back up to camp (D-007).
+
 ## Status
 - Stage: **2 · Core loop & systems** (in progress)
 - Gate 1: **passed** (bible/01-pillars.md)

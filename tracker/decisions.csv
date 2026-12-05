@@ -6,3 +6,4 @@ date,decision_id,stage,decision,options,chosen,accepted_as_is,brief_link
 2026-12-05,D-004,1-concept,GATE 1: premise + 3 pillars,approve / redo,approved (Kettlehill kept as working name; name search before public),yes,tracker/briefs/D-004.md
 2026-12-05,D-005,2-core-loop,Core loop direction + phone saves,merge on B / A / B; save options,merge on B; Home Screen + save code,yes,tracker/briefs/D-005.md
 2026-12-05,D-006,2-core-loop,Sip refill on lair retry?,refill / no refill,no refill,yes,chat
+2026-12-05,D-007,2-core-loop,Incidental reveals? confirm no-refill vs reset-to-entry,block / allow; keep / reset,block all reveals; keep no refill,yes,chat
