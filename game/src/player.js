@@ -52,6 +52,7 @@ export class Player {
         this.dodgeT = CONFIG.DODGE_TIME;
         this.dodgeCd = CONFIG.DODGE_TIME + CONFIG.DODGE_COOLDOWN;
         this.dodges++;
+        this.input.emit('dodge', this.input.dodgeSource); // only real dashes are reported (N-1)
       }
     }
 
