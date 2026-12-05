@@ -1,4 +1,4 @@
-# 00 · Vision (DRAFT: awaiting owner approval)
+# 00 · Vision (APPROVED 2026-12-05, decision D-000)
 
 ## In the owner's words
 > An open-world exploration game, pixel art, first person, built in Three.js. After hours and
@@ -34,25 +34,18 @@ finding them and the weapons and items you uncover along the way.
 - Elden Ring: the awe of finding a hidden place, hard and memorable bosses, open discovery.
 - Minecraft (not the voxel look): the pull of "what's over that hill?" and of digging deeper underground.
 
-## Open questions for the owner (Director's vision interview)
-These are owner decisions. Each has the Director's suggested answer.
-
-1. **What brings the world to life?** *Suggested:* a living, overgrown world, where the life is
-   the point. Wildlife, weather, a day/night cycle, sound, wandering creatures, signs that others
-   were here, and views that pull you toward the horizon.
-2. **How does the player get stronger?** *Suggested:* only through what they find, with no XP or
-   levels. Weapons and items are the progression, so exploring is how you get strong enough for
-   the bosses.
-3. **What should combat feel like?** *Suggested:* melee-first and deliberate, with stamina,
-   dodging and timing. Bosses are tough, learnable fights you can retry.
-4. **What order are the bosses fought in?** *Suggested:* any order. Each boss rules a distinct
-   region, and how hard it feels depends on what gear you have found so far.
-5. **How is "hours of walking" achieved?** *Suggested:* a hybrid. Hand-designed landmarks,
-   interiors and boss lairs sit on a large generated landscape. This is a big technical decision,
-   so the Scout will gather evidence and the Designer will pitch options at Stage 1 before anything
-   is locked.
+## Owner decisions (approved 2026-12-05)
+1. **What brings the world to life:** a living, overgrown world. Wildlife, weather, day and night,
+   sound, wandering creatures, traces of past inhabitants, and views that pull you to the horizon.
+2. **How the player gets stronger:** only through what they find. No XP, no levels. Weapons and
+   items are the progression.
+3. **Combat feel:** melee-first and deliberate, with stamina, dodging and timing. Bosses are tough,
+   learnable and retryable.
+4. **Boss order:** any order. Each boss rules a distinct region, and its difficulty depends on the
+   gear found so far.
+5. **World scale:** a hybrid. Hand-designed landmarks, interiors and boss lairs on a large generated
+   landscape. The exact approach is decided at Stage 1 after Scout evidence and a pitch-off.
 
 ## Status
-- Stage: **0 · Idea**
-- Gate 0: owner approves this vision, or edits it
-- Next: Stage 1 · Concept & pillars (Scout research, then a Designer pitch-off)
+- Stage: **1 · Concept & pillars** (in progress)
+- Gate 0: **passed**
