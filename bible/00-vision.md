@@ -63,6 +63,13 @@ finding them and the weapons and items you uncover along the way.
     Details are pending the Critic's fix pass and Gate 1 (pitches/T5-B.md is not canon yet).
 12. **Phones: landscape only.** Portrait is not supported.
 
+## Owner decisions, round 4 (2026-12-05, decision D-003)
+13. **Bosses yield, they do not die.** A beaten giant bows out. The fight stays just as hard.
+14. **Human camps stay, in their cheapest form:** a few people, no dialogue, no quests. The premise
+    must not depend on them.
+15. **Sharing a structure with Shadow of the Colossus is accepted as mood only** (finding giant creatures across a
+    vast land). The premise, tone and content stay original.
+
 ## Status
 - Stage: **1 · Concept & pillars** (in progress)
 - Gate 0: **passed**
