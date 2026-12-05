@@ -1,1 +1,7 @@
 date,agent,task,event,points,note
+2026-12-05,critic,#4,flaw: A Wishlight marks rewards (NN3),2,confirmed by Director
+2026-12-05,critic,#4,flaw: A 16km/3h size unsupported,2,confirmed by Director
+2026-12-05,critic,#4,flaw: A has no ordinary enemies (NN7),2,confirmed by Director
+2026-12-05,critic,#4,flaw: B missing day/night (owner decision 1),2,confirmed by Director
+2026-12-05,critic,#4,flaw: B scope M understated,2,confirmed by Director
+2026-12-05,critic,#4,flaw: B shippable-at-any-region-count contradicts NN4,2,confirmed by Director
