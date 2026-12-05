@@ -106,7 +106,7 @@ Daylight walks, shortcuts open (targets [P], baker-checked vs T15 r8): Lantern 6
 25. **Scatter (28):** per collision type (cairns, honour guard, sentries, hives, waypoints, trees, rocks) and r = 10/25/50/100 m [P], the count within r of natural mouths.
     a. **Null:** per seed, re-draw the mouth labels uniformly among its eligible segments (the draw's own spec), B = 19,999 [P]. Exact for any between-seed variance, ties or n. Two-sided p = min(1, 2·min(p_lo, p_hi)), p_x = (1 + #as extreme)/(B + 1).
     b. **Target: whole-suite false-fail ≤ 1% [P]**, guaranteed by the exact null plus Bonferroni over all m statistics (39 with 35b): fail if any p ≤ 1%/m. Why 1%: the suite reruns on every generator change (~100 times [P]), so ≤1 false alarm is expected, costing one rerun on fresh seeds. B = 19,999 puts the smallest p (10⁻⁴) under 1%/39 = 2.6×10⁻⁴.
-    c. **Planted bugs:** the suite must FAIL each before it is trusted, else S doubles: (i) draw weights faces >6 m ×2; (ii) planter drops 50% of trees within 10 m of mouths (treed region); (iii) cairns or (iv) sentries barred within 25 m; (v) keepers ×0 or (vi) ×1.5 in reward rooms. **S = 1,000 seeds [P]**, from my toy run [S]: SIMRESULTS
+    c. **Planted bugs:** the suite must FAIL each before it is trusted, else S doubles: (i) draw weights faces >6 m ×2; (ii) planter drops 50% of trees within 10 m of mouths (treed region); (iii) cairns or (iv) sentries barred within 25 m; (v) keepers ×0 or (vi) ×1.5 in reward rooms. **S = 1,000 seeds [P]**, from my toy run [S] (`suite_sim.py`, Python/numpy: per seed one 1.9 km² region, 80 eligible segments on 15 random faces, 3 mouths, slice scatter counts, 20,000 trees, the slice's 5 interiors as 84 rooms; B = 9,999; 20 suite runs per mutant). Mutants failing the suite: at S = 500, (i) 20/20, (ii) 20/20, **(iii) 2/20**, (iv) 20/20, (v) 20/20, (vi) 20/20; at S = 1,000, (iii) 20/20 and (iv) 20/20. A hive ban within 25 m (not required) failed 0/20 and 4/20: 3 hives per region are too sparse to see at this S (UNVERIFIED for hive markers). Perfect generator: NULLRES. A toy, not Saltglass: real power UNVERIFIED until the real generator runs.
 
 **CF-14 → interior budget.**
 26. **Route [P]:** R0 deep 50 min (D1-D3 15/20/15), slice 80, R1 80 (15/25/25/15), R2 110 (15/25/35/35), plus 4 short D1 interiors of ~8 min per region. Total 1,150 min ≈ 19 h [A]. NN6 per interior holds for R1-R2 deeps; R0 deeps play ≈70 min (CF-19).
@@ -165,7 +165,7 @@ status:   ready-for-review
 files:    pitches/T16-world-v2.md
 summary:  M-1 plume cut. M-2 tests 24/25 + keeper audit: exact within-seed shuffle null, Bonferroni over 39 stats, <=1% suite false-fail,
           6 planted mutants, S = 1,000, never per-seed. r7: >=1 piece per interior (132 at +1.5). D-011 rulings applied.
-evidence: reviews/T17-world.md, T21-player.md; pitches/T20-player-v2.md §3, §8; decisions D-011, D-012; game/src/config.js; toy simulation SIMPATH (rule 25c).
+evidence: reviews/T17-world.md, T21-player.md; pitches/T20-player-v2.md §3, §8; decisions D-011, D-012; game/src/config.js; /tmp/claude-0/s/785060226499/scratchpad/t16v2/suite_sim.py + results.jsonl (scratch, rule 25c).
           Toy model, not the real generator: real power UNVERIFIED until the Saltglass generator runs.
 open:     none for the owner. Director: T15 r7 piece value +2 -> +1.5 (keeps the +100 full-set gain).
 ```
